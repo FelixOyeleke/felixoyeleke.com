@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       permanent("/writing/:slug*", "/blog/:slug*"),
       permanent("/guide.html", "/"),
       permanent("/links.html", "/links"),
+      // The GPU note was folded into the workstation note
+      permanent("/notes/gpu-optimization", "/notes/workstation-setup"),
       permanent("/success.html", "/about#contact"),
       permanent("/privacy.html", "/"),
       permanent("/cookies.html", "/"),

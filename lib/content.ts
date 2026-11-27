@@ -19,7 +19,7 @@ export type BrandLogo = { src: string; fill?: boolean };
 export const brandLogos = {
   stJohnsProperties: { src: "/images/logos/st-johns-properties.svg" },
   dolphinExplorer: { src: "/images/logos/dolphin-explorer.webp", fill: true },
-  altairStudio: { src: "/images/logos/altair-studio-black-to-light.png" },
+  altairStudio: { src: "/images/logos/altair-studio.webp" },
   youtube: { src: "/images/logos/youtube.svg" },
 } satisfies Record<string, BrandLogo>;
 
