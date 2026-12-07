@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageIntro } from "@/components/Section";
 import { StoreProducts } from "@/components/StoreProducts";
 import { Subscribe } from "@/components/Subscribe";
 import { visibleProducts as products } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/store" },
+export const metadata = pageMetadata({
+  path: "/store",
   title: "Store",
-  description:
-    "Guides and toolkits by Felix Oyeleke: moving to and buying a home in Newfoundland, and researching and producing documentary-style stories.",
-};
+  description: "Guides and toolkits by Felix Oyeleke: moving to and buying a home in Newfoundland, and researching and producing documentary-style stories.",
+});
 
 export default function StorePage() {
   return (

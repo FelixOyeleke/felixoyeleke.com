@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageList } from "@/components/Lists";
 import { PageIntro, PageSection } from "@/components/Section";
 import { site } from "@/lib/content";
-import { breadcrumbJsonLd, JsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/research" },
+export const metadata = pageMetadata({
+  path: "/research",
   title: "Research",
-  description:
-    "Research by Felix Oyeleke: automated boulder detection in side-scan sonar with deep learning, machine learning for coastal flood risk, conference presentations, and technical experiments in sonar processing.",
-};
+  description: "Research by Felix Oyeleke: automated boulder detection in side-scan sonar with deep learning, machine learning for coastal flood risk, conference presentations, and technical experiments in sonar processing.",
+});
 
 const collectionJsonLd = {
   "@context": "https://schema.org",

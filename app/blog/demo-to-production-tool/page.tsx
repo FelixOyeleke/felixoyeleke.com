@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
-import { shareImages } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { BlogPostPage } from "@/components/BlogPostPage";
 import { DetailCards, StatusList } from "@/components/Article";
 import { brandLogos, site } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog/demo-to-production-tool" },
+export const metadata = pageMetadata({
+  path: "/blog/demo-to-production-tool",
   title: "The Difference Between a Demo and a Production Tool",
-  description:
-    "The practical gap between software that works once and software people can rely on every day: failure states, observability, documentation and ownership.",
-  openGraph: { type: "article", images: shareImages, title: "The Difference Between a Demo and a Production Tool" },
-};
+  description: "The practical gap between software that works once and software people can rely on every day: failure states, observability, documentation and ownership.",
+  type: "article",
+});
 
 export default function DemoToProductionPost() {
   return (

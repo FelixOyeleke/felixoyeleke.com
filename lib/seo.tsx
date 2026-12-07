@@ -20,9 +20,13 @@ export const bio =
 /** Default page title, used on the home page and as the fallback for social cards. */
 export const siteTitle = `${site.name} | Strategy, Technology & Execution`;
 
+/** Search results cut titles off at about this many characters. */
+const TITLE_LIMIT = 60;
+
 /**
  * Metadata for one indexable page: title, description, canonical URL and matching social cards.
- * Next.js replaces (not merges) `openGraph` and `twitter` from the layout, so the full card is rebuilt here.
+ * Next.js replaces (not merges) `openGraph` and `twitter` from the layout, so the full card is rebuilt here;
+ * a page that skips this shows the home page's title and bio when its link is shared.
  */
 export function pageMetadata({
   path,
@@ -30,19 +34,28 @@ export function pageMetadata({
   description,
   type = "website",
   absoluteTitle,
+  image,
+  feeds,
 }: {
   path: string;
   title: string;
   description: string;
   type?: "website" | "article" | "profile";
-  /** Set when the title should not get the " | Felix Oyeleke" suffix. */
+  /** Set when the title should not get the " | Felix Oyeleke" suffix. Also dropped when it would make the title too long. */
   absoluteTitle?: boolean;
+  /** Link-preview image: a 1200×630 JPEG in /images/share/. Defaults to the headshot. */
+  image?: { src: string; alt: string };
+  /** Alternate feed links, e.g. the blog's RSS. */
+  feeds?: Record<string, string>;
 }): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
+  const suffixed = `${title} | ${site.name}`;
+  const absolute = absoluteTitle || suffixed.length > TITLE_LIMIT;
+  const fullTitle = absolute ? title : suffixed;
+  const images = image ? [{ url: image.src, width: 1200, height: 630, alt: image.alt }] : shareImages;
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: absolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(feeds ? { types: feeds } : {}) },
     openGraph: {
       siteName: site.name,
       type,
@@ -50,7 +63,7 @@ export function pageMetadata({
       url: path,
       title: fullTitle,
       description,
-      images: shareImages,
+      images,
     },
     twitter: {
       card: "summary_large_image",
@@ -58,7 +71,7 @@ export function pageMetadata({
       creator: site.xHandle,
       title: fullTitle,
       description,
-      images: shareImages,
+      images,
     },
   };
 }

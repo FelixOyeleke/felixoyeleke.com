@@ -87,18 +87,28 @@ export async function GitHubActivity() {
                 {label}
               </text>
             ))}
-            {cells.map(({ day, week, weekday }) => (
-              <rect
-                key={day.date}
-                className={`github-day github-day--${level(day.count, max)}`}
-                x={LEFT + week * STEP}
-                y={TOP + weekday * STEP}
-                width={CELL}
-                height={CELL}
-              >
-                <title>{describe(day)}</title>
-              </rect>
-            ))}
+            {/* Empty days are drawn as one path, which keeps the page light; active days get a hover label */}
+            <path
+              className="github-day"
+              d={cells
+                .filter(({ day }) => day.count === 0)
+                .map(({ week, weekday }) => `M${LEFT + week * STEP} ${TOP + weekday * STEP}h${CELL}v${CELL}h-${CELL}z`)
+                .join("")}
+            />
+            {cells
+              .filter(({ day }) => day.count > 0)
+              .map(({ day, week, weekday }) => (
+                <rect
+                  key={day.date}
+                  className={`github-day github-day--${level(day.count, max)}`}
+                  x={LEFT + week * STEP}
+                  y={TOP + weekday * STEP}
+                  width={CELL}
+                  height={CELL}
+                >
+                  <title>{describe(day)}</title>
+                </rect>
+              ))}
           </svg>
           <span className="github-calendar-label">
             Combined activity {"·"}{" "}

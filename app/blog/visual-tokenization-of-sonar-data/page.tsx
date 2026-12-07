@@ -1,22 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleHeader, CtaPanel, DetailCards, StatRow, StatusList, Tldr } from "@/components/Article";
 import { brandLogos, site } from "@/lib/content";
-import { articleJsonLd, JsonLd, shareImages } from "@/lib/seo";
+import { articleJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog/visual-tokenization-of-sonar-data" },
+export const metadata = pageMetadata({
+  path: "/blog/visual-tokenization-of-sonar-data",
   title: "Visual Tokenization of Sonar Data",
-  description:
-    "Translating XTF side-scan sonar captures into visual tokens so image-native compressors can stream hydrographic surveys faster, with under 0.9% amplitude drift.",
-  openGraph: {
-    type: "article",
-    images: shareImages,
-    title: "Visual Tokenization of Sonar Data",
-    description:
-      "Streaming hydrographic surveys through image-native compressors: 32% faster ingest on 60 GB of Atlantic survey data.",
-  },
-};
+  description: "Translating XTF side-scan sonar captures into visual tokens so image-native compressors can stream hydrographic surveys faster, with under 0.9% amplitude drift.",
+  type: "article",
+  image: { src: "/images/share/sonar-tokens.jpg", alt: "A sonar raster divided into a 16×16 tile map for visual tokens" },
+});
 
 // The SVG figures carry their own captions, so no <figcaption> here.
 function Figure({ src, alt }: { src: string; alt: string }) {

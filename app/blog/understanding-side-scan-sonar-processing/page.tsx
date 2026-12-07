@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogPostPage } from "@/components/BlogPostPage";
 import { DetailCards } from "@/components/Article";
 import { brandLogos, site } from "@/lib/content";
-import { shareImages } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 const title = "Understanding side-scan sonar processing";
 const description =
   "What happens between a raw side-scan sonar ping and an image you can interpret: bottom tracking, slant-range correction, TVG, angle and gain normalisation, navigation and layback, and reading target height from shadows.";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog/understanding-side-scan-sonar-processing" },
+export const metadata = pageMetadata({
+  path: "/blog/understanding-side-scan-sonar-processing",
   title: "Understanding Side-Scan Sonar Processing",
   description,
-  openGraph: { type: "article", images: shareImages, title: "Understanding Side-Scan Sonar Processing", description },
-};
+  type: "article",
+  image: { src: "/images/share/dolphin-explorer.jpg", alt: "Side-scan sonar waterfall review in Dolphin Explorer" },
+});
 
 export default function SideScanProcessingPost() {
   return (

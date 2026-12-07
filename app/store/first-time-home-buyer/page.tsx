@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { GuidePage } from "@/components/GuidePage";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/store/first-time-home-buyer" },
+export const metadata = pageMetadata({
+  path: "/store/first-time-home-buyer",
   title: "First-Time Home Buyer — guide",
-  description:
-    "A step-by-step guide to buying your first home in Newfoundland and Labrador: pre-approval, down payment, making an offer and closing.",
-};
+  description: "A step-by-step guide to buying your first home in Newfoundland and Labrador: pre-approval, down payment, making an offer and closing.",
+});
 
 export default function FirstTimeHomeBuyerPage() {
   return (

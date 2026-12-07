@@ -1,20 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleHeader, Tldr } from "@/components/Article";
 import { site } from "@/lib/content";
-import { breadcrumbJsonLd, JsonLd, shareImages } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
 const path = "/projects/automated-boulder-detection";
 const title = "Automated Boulder Detection on Side-Scan Sonar Mosaics";
 const description =
   "Felix Oyeleke's master's research at Memorial University's Marine Institute: detecting seabed boulders in a NOAA side-scan sonar mosaic with YOLO-based deep learning, presented at the Canadian Hydrographic Conference 2024.";
 
-export const metadata: Metadata = {
-  alternates: { canonical: path },
+export const metadata = pageMetadata({
+  path,
   title: "Automated Boulder Detection Using YOLO",
   description,
-  openGraph: { type: "article", title, description, url: path, siteName: site.name, images: shareImages },
-};
+  type: "article",
+});
 
 const researchJsonLd = {
   "@context": "https://schema.org",

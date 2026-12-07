@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleHeader, CtaPanel, DetailCards, StatRow, Tldr } from "@/components/Article";
 import { brandLogos, site } from "@/lib/content";
-import { breadcrumbJsonLd, dolphinExplorerJsonLd, JsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, dolphinExplorerJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/projects/dolphin-explorer" },
+export const metadata = pageMetadata({
+  path: "/projects/dolphin-explorer",
   title: "Dolphin Explorer: Marine Survey Data Software",
-  description:
-    "Dolphin Explorer, built by Felix Oyeleke: native C++/Qt software for XTF, JSF and SEG-Y sonar data, with 2D/3D mapping, sidescan waterfall review, sub-bottom interpretation and a node-based processing pipeline.",
-};
+  description: "Dolphin Explorer, built by Felix Oyeleke: native C++/Qt software for XTF, JSF and SEG-Y sonar data, with 2D/3D mapping, sidescan waterfall review, sub-bottom interpretation and a node-based processing pipeline.",
+  image: { src: "/images/share/dolphin-explorer.jpg", alt: "Side-scan sonar waterfall review in Dolphin Explorer" },
+});
 
 function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (

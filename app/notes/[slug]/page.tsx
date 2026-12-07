@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleHeader, DetailCards, StatRow, Tldr } from "@/components/Article";
 import { formatMonth, noteWritings } from "@/lib/content";
-import { articleJsonLd, JsonLd } from "@/lib/seo";
+import { articleJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return noteWritings.map((note) => ({ slug: note.slug }));
@@ -13,7 +13,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const note = noteWritings.find((item) => item.slug === slug);
   return note
-    ? { title: note.title, description: note.lede, alternates: { canonical: `/notes/${note.slug}` } }
+    ? pageMetadata({
+        path: `/notes/${note.slug}`,
+        title: note.title,
+        description: note.lede,
+        type: "article",
+        image: note.shareImage,
+      })
     : { title: "Note" };
 }
 

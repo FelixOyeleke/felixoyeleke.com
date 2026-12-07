@@ -115,6 +115,8 @@ export type NoteWriting = NoteTopic & {
   specs?: { label: string; value: string; note: string }[];
   /** Product shots with transparent backgrounds, shown on a neutral panel under the specs. */
   gallery?: { src: string; alt: string; caption: string }[];
+  /** Link-preview image (1200×630 JPEG in /images/share/); the headshot is used when unset. */
+  shareImage?: { src: string; alt: string };
   sections: { heading: string; body: string; bullets?: string[] }[];
 };
 
@@ -133,6 +135,7 @@ export const noteWritings: NoteWriting[] = [
       { src: "/images/notes/workstation-gpu.webp", alt: "NVIDIA GeForce RTX 5070 Ti graphics card", caption: "GeForce RTX 5070 Ti" },
       { src: "/images/notes/workstation-case.webp", alt: "Fractal Design PC case with mesh front panel", caption: "Fractal Design case" },
     ],
+    shareImage: { src: "/images/share/workstation.jpg", alt: "NVIDIA GeForce RTX 5070 Ti graphics card and Fractal Design PC case" },
     sections: [
       { heading: "My development setup", body: "My development machine uses an NVIDIA GeForce RTX 5070 Ti with 16 GB of dedicated VRAM, an AMD Ryzen 9 5900X, 64 GB of system RAM, and an ASUS TUF Gaming X570-Pro WiFi motherboard. In the captured Task Manager reading, the GPU is using 4.2 GB of dedicated memory at 3% utilization and 40°C. DirectX reports Feature Level 12.2 and the driver version is 32.0.16.1742.", bullets: ["Dedicated GPU memory: 16 GB", "Shared GPU memory: 47.9 GB", "Total available GPU memory: 63.9 GB", "Shared memory is system RAM available to the GPU, not additional dedicated VRAM."] },
       { heading: "What DolphinExplorer processes", body: "DolphinExplorer is the application I use to work with sidescan sonar (SSS), multibeam echosounder (MBES) bathymetry, sub-bottom profiler (SBP), and marine magnetometer data. The files are large, the samples are dense, and the useful view is often interactive. That combination makes file size, memory usage, rendering speed, and input latency practical engineering constraints rather than abstract benchmarks." },

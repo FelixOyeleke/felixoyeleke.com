@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageList } from "@/components/Lists";
 import { PageIntro, PageSection } from "@/components/Section";
 import { projects } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/projects" },
+export const metadata = pageMetadata({
+  path: "/projects",
   title: "Projects",
-  description:
-    "Projects by Felix Oyeleke: Dolphin Explorer marine survey software (C++, Qt, OpenGL), automated boulder detection research in side-scan sonar, the St. John’s Properties data platform and Altair Studio.",
-};
+  description: "Projects by Felix Oyeleke: Dolphin Explorer marine survey software (C++, Qt, OpenGL), automated boulder detection research in side-scan sonar, the St. John’s Properties data platform and Altair Studio.",
+});
 
 export default function ProjectsPage() {
   return (

@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
-import { shareImages } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { BlogPostPage } from "@/components/BlogPostPage";
 import { DetailCards } from "@/components/Article";
 import { brandLogos } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog/asking-prices-are-not-sold-prices" },
+export const metadata = pageMetadata({
+  path: "/blog/asking-prices-are-not-sold-prices",
   title: "Asking Prices Are Not Sold Prices",
-  description:
-    "How to read a local real estate market page without confusing asking prices, inventory, days listed and actual sale outcomes.",
-  openGraph: { type: "article", images: shareImages, title: "Asking Prices Are Not Sold Prices" },
-};
+  description: "How to read a local real estate market page without confusing asking prices, inventory, days listed and actual sale outcomes.",
+  type: "article",
+  image: { src: "/images/share/st-johns-market.jpg", alt: "St. John's real estate market data on St. John's Properties" },
+});
 
 export default function AskingPricesPost() {
   return (

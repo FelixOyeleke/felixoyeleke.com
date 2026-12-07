@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { GuidePage, ImmigrationNote } from "@/components/GuidePage";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/store/canada-pr" },
+export const metadata = pageMetadata({
+  path: "/store/canada-pr",
   title: "Canada PR — guide",
-  description:
-    "A step-by-step guide to Canadian permanent residence: finding your pathway, building an Express Entry profile, and applying after your invitation.",
-};
+  description: "A step-by-step guide to Canadian permanent residence: finding your pathway, building an Express Entry profile, and applying after your invitation.",
+});
 
 export default function CanadaPrPage() {
   return (

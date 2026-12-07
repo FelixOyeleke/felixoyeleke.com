@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
 import { CardGo, Icon, type IconName } from "@/components/Icon";
 import { brandLogos, site, type BrandLogo } from "@/lib/content";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/links",
   title: "Links",
-  description:
-    "Everything Felix Oyeleke runs and writes in one place: St. John’s Properties, guides for moving to Canada, the blog, projects and social profiles.",
-  alternates: { canonical: "/links" },
-};
+  description: "Everything Felix Oyeleke runs and writes in one place: St. John’s Properties, guides for moving to Canada, the blog, projects and social profiles.",
+});
 
 type LinkRow = { title: string; line: string; href: string; external?: boolean; icon?: IconName; logo?: BrandLogo };
 

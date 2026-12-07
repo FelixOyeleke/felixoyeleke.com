@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro, PageSection } from "@/components/Section";
 import { NoteCard } from "@/components/NoteCard";
 import { noteTopics } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/notes" },
+export const metadata = pageMetadata({
+  path: "/notes",
   title: "Notes",
   description: "Technical notes from Felix Oyeleke on GPU-accelerated scientific software, C++ and OpenGL, technical SEO and practical AI workflows.",
-};
+});
 
 export default function NotesPage() {
   return (

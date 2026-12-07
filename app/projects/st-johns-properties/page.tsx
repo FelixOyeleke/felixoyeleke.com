@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleHeader, CtaPanel, DetailCards, StatRow, StatusList, Tldr } from "@/components/Article";
 import { brandLogos } from "@/lib/content";
-import { breadcrumbJsonLd, JsonLd, stJohnsPropertiesJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, JsonLd, pageMetadata, stJohnsPropertiesJsonLd } from "@/lib/seo";
 
 const SITE_URL = "https://stjohnsproperties.ca";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/projects/st-johns-properties" },
+export const metadata = pageMetadata({
+  path: "/projects/st-johns-properties",
   title: "St. John’s Properties",
-  description:
-    "St. John’s Properties, founded and built by Felix Oyeleke: a Newfoundland real estate business and MLS®-powered platform with live listing search, neighbourhood market data and buyer tools.",
-};
+  description: "St. John’s Properties, founded and built by Felix Oyeleke: a Newfoundland real estate business and MLS®-powered platform with live listing search, neighbourhood market data and buyer tools.",
+  image: { src: "/images/share/st-johns-properties.jpg", alt: "The St. John's Properties home page" },
+});
 
 function Screenshot({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (

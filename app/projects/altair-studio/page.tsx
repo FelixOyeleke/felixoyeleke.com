@@ -1,13 +1,13 @@
-﻿import type { Metadata } from "next";
+﻿import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArticleHeader, CtaPanel, DetailCards } from "@/components/Article";
 import { brandLogos, site } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/projects/altair-studio" },
+export const metadata = pageMetadata({
+  path: "/projects/altair-studio",
   title: "Altair Studio",
-  description: "Real estate photography, videography and drone shots for properties and listings.",
-};
+  description: "Altair Studio by Felix Oyeleke: real estate photography, videography and drone shots that help properties and listings stand out online.",
+});
 
 export default function AltairStudioPage() {
   return (

@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
-import { shareImages } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { BlogPostPage } from "@/components/BlogPostPage";
 import { DetailCards } from "@/components/Article";
 import { brandLogos, site } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog/from-survey-vessel-to-useful-map" },
+export const metadata = pageMetadata({
+  path: "/blog/from-survey-vessel-to-useful-map",
   title: "From Survey Vessel to Useful Map",
-  description:
-    "What happens between a sonar ping recorded offshore and a map that someone can trust: capture, navigation, QA, processing and delivery.",
-  openGraph: { type: "article", images: shareImages, title: "From Survey Vessel to Useful Map" },
-};
+  description: "What happens between a sonar ping recorded offshore and a map that someone can trust: capture, navigation, QA, processing and delivery.",
+  type: "article",
+  image: { src: "/images/share/survey-map.jpg", alt: "Side-scan survey lines on a map in Dolphin Explorer" },
+});
 
 export default function FromSurveyVesselPost() {
   return (

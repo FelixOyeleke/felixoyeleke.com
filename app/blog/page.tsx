@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BlogCard } from "@/components/BlogCard";
 import { PageIntro, PageSection } from "@/components/Section";
 import { Subscribe } from "@/components/Subscribe";
 import { publishedPosts } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
+export const metadata = pageMetadata({
+  path: "/blog",
   title: "Blog",
-  description: "Blog posts by Felix Oyeleke on data, software and project delivery.",
-};
+  description: "Articles by Felix Oyeleke on side-scan sonar and hydrography, property data engineering, Newfoundland real estate and turning software demos into tools people rely on.",
+  feeds: { "application/rss+xml": "/blog/rss.xml" },
+});
 
 export default function BlogPage() {
   return (

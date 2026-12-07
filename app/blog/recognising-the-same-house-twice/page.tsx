@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogPostPage } from "@/components/BlogPostPage";
 import { DetailCards } from "@/components/Article";
 import { brandLogos, site } from "@/lib/content";
-import { shareImages } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 const title = "Recognising the same house twice";
 const description =
   "How the St. John's Properties platform matches MLS® listings to permanent property records: address normalization, deterministic IDs, strong and weak evidence, a review queue, and why the first unrestricted run proposed 518 wrong merges.";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog/recognising-the-same-house-twice" },
-  title: "Recognising the Same House Twice: Entity Resolution for Property Data",
+export const metadata = pageMetadata({
+  path: "/blog/recognising-the-same-house-twice",
+  title: "Recognising the Same House Twice: Entity Resolution",
   description,
-  openGraph: { type: "article", images: shareImages, title: "Recognising the Same House Twice", description },
-};
+  type: "article",
+  image: { src: "/images/share/st-johns-properties.jpg", alt: "The St. John's Properties home page" },
+});
 
 export default function SameHouseTwicePost() {
   return (

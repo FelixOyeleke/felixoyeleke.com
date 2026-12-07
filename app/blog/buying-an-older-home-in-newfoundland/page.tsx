@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
-import { shareImages } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { BlogPostPage } from "@/components/BlogPostPage";
 import { DetailCards } from "@/components/Article";
 import { brandLogos } from "@/lib/content";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog/buying-an-older-home-in-newfoundland" },
+export const metadata = pageMetadata({
+  path: "/blog/buying-an-older-home-in-newfoundland",
   title: "Buying an Older Home in Newfoundland",
-  description:
-    "A practical starting point for evaluating older homes in Newfoundland: moisture, insulation, heating, foundations, roofs and the questions to ask early.",
-  openGraph: { type: "article", images: shareImages, title: "Buying an Older Home in Newfoundland" },
-};
+  description: "A practical starting point for evaluating older homes in Newfoundland: moisture, insulation, heating, foundations, roofs and the questions to ask early.",
+  type: "article",
+  image: { src: "/images/share/st-johns-properties.jpg", alt: "The St. John's Properties home page" },
+});
 
 export default function OlderHomePost() {
   return (
