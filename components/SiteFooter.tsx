@@ -1,5 +1,4 @@
 import { site } from "@/lib/content";
-import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteFooter() {
   return (
@@ -26,7 +25,6 @@ export function SiteFooter() {
           <a href={site.youtube} target="_blank" rel="noreferrer">
             YouTube
           </a>
-          <ThemeToggle className="footer-theme-toggle theme-toggle" />
         </div>
       </div>
     </footer>

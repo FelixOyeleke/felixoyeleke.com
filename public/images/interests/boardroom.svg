@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" role="img" aria-label="Portfolio of options with one selected for investment">
+  <rect width="720" height="720" fill="#111"/>
+  <g stroke="#262626" stroke-width="2">
+    <path d="M80 140H640M80 260H640M80 380H640M80 500H640"/>
+  </g>
+  <path d="M80 620H640" stroke="#555" stroke-width="3"/>
+  <g fill="#3a3a3a">
+    <rect x="110" y="470" width="62" height="150"/>
+    <rect x="200" y="400" width="62" height="220"/>
+    <rect x="290" y="430" width="62" height="190"/>
+    <rect x="470" y="330" width="62" height="290"/>
+    <rect x="560" y="380" width="62" height="240"/>
+  </g>
+  <rect x="380" y="200" width="62" height="420" fill="#e6e6e6"/>
+  <path d="M141 450 231 370 321 400 411 170 501 300 591 350" fill="none" stroke="#9a9a9a" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="411" cy="170" r="12" fill="#111" stroke="#e6e6e6" stroke-width="5"/>
+</svg>

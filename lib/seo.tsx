@@ -15,7 +15,7 @@ export const shareImages = [{ url: "/images/felix-oyeleke-share.jpg", width: 120
 
 /** One sentence used for the site description, the person profile and social cards. */
 export const bio =
-  "Felix Oyeleke turns strategy into execution, combining business thinking, technical expertise and the ability to build. PMP and MBA candidate at Memorial University.";
+  "Felix Oyeleke leads technical programs and projects and builds AI for geospatial data. Ocean Data Specialist at the Marine Institute, PMP, and MBA candidate at Memorial University.";
 
 /** Default page title, used on the home page and as the fallback for social cards. */
 export const siteTitle = `${site.name} | Strategy, Technology & Execution`;
@@ -85,7 +85,7 @@ export const personJsonLd = {
   familyName: "Oyeleke",
   url: site.url,
   image: `${site.url}/images/felix-oyeleke.jpg`,
-  jobTitle: "Entrepreneur, Technologist and PMP Project Manager",
+  jobTitle: "Ocean Data Specialist",
   description: bio,
   email: `mailto:${site.email}`,
   sameAs: socialProfiles,

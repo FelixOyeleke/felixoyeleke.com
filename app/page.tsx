@@ -4,8 +4,9 @@ import { BlogCard } from "@/components/BlogCard";
 import { CardGo, Icon } from "@/components/Icon";
 import { Subscribe } from "@/components/Subscribe";
 import { NoteCard } from "@/components/NoteCard";
+import { PublicationList } from "@/components/PublicationList";
 import { GitHubActivity } from "@/components/GitHubActivity";
-import { building, noteTopics, publishedPosts } from "@/lib/content";
+import { building, interests, noteTopics, publishedPosts } from "@/lib/content";
 
 // Metadata only: the canonical URL for the home page (the layout's RSS link is kept alongside it).
 export const metadata = { alternates: { canonical: "/", types: { "application/rss+xml": "/blog/rss.xml" } } };
@@ -30,12 +31,15 @@ export default function HomePage() {
       <section className="hub-intro" aria-labelledby="hero-title">
         <img className="hub-photo" src="/images/felix.webp" width={112} height={112} alt="Felix Oyeleke" />
         <h1 className="hub-headline" id="hero-title">
-          I turn strategy into execution, combining business thinking, technical expertise and the ability to build.
+          I lead technical programs and projects, and build AI that turns geospatial data into decisions.
         </h1>
         <p>
-          I work at the intersection of strategic management, technology and business development. My experience spans
-          international offshore operations, engineering, geospatial technology and entrepreneurship, and I turn ideas
-          into working systems and businesses. I’m PMP-certified and completing an MBA at{" "}
+          I’m an Ocean Data Specialist at the Marine Institute, building computer vision models for imagery and sensor
+          data. Before that I ran offshore survey programs for Shell, ExxonMobil and Chevron and interpreted
+          seabed data for Equinor’s offshore wind portfolio. I also build{" "}
+          <Link href="/projects/dolphin-explorer">Dolphin Explorer</Link>, marine survey software, and{" "}
+          <Link href="/projects/st-johns-properties">St. John’s Properties</Link>, a real estate data platform, and I’m
+          completing an MBA at{" "}
           <a
             href="https://www.mun.ca/business/graduate/master-of-business-administration-mba/"
             target="_blank"
@@ -43,27 +47,62 @@ export default function HomePage() {
           >
             Memorial University
           </a>
-          .
+          . PMP-certified.
         </p>
         <ul className="tag-list hub-tags" aria-label="Focus areas">
           {[
-            "Strategic Management",
-            "Technology & Innovation",
-            "Business Development",
-            "Project Leadership",
-            "Systems Building",
+            "Geospatial AI",
+            "Program leadership",
+            "Project Management Professional (PMP)",
+            "MBA candidate",
           ].map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
         </ul>
         <p className="hub-actions">
-          <Link className="button-link button-link--square" href="/about#contact">
+          <Link className="button-link" href="/about#contact">
             Work with me
           </Link>
           <Link className="section-link" href="/about">
             More about me <span aria-hidden="true">›</span>
           </Link>
         </p>
+      </section>
+
+      <section className="hub-section hub-interests" aria-labelledby="interests-title">
+        <div className="hub-section-heading">
+          <h2 className="hub-label" id="interests-title">
+            Interests
+          </h2>
+          <p>What I work on and think about.</p>
+        </div>
+        <ul className="interest-grid">
+          {interests.map((item, i) => (
+            <li key={item.title}>
+              <span className="interest-media">
+                <img className="interest-image" src={item.image} alt={item.alt} loading="lazy" />
+                <span className="interest-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </span>
+              <span className="interest-title">{item.title}</span>
+              <span className="interest-line">{item.line}</span>
+            </li>
+          ))}
+        </ul>
+        <Link className="section-link hub-more" href="/research">
+          Research <span aria-hidden="true">›</span>
+        </Link>
+      </section>
+
+      <section className="hub-section hub-publications" aria-labelledby="publications-title">
+        <div className="hub-section-heading">
+          <h2 className="hub-label" id="publications-title">
+            Publications
+          </h2>
+          <p>Papers, posters and talks.</p>
+        </div>
+        <PublicationList />
       </section>
 
       <section className="hub-section hub-building" aria-labelledby="building-title">

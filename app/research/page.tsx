@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { PageList } from "@/components/Lists";
 import { PageIntro, PageSection } from "@/components/Section";
-import { site } from "@/lib/content";
+import { PublicationList } from "@/components/PublicationList";
+import { researchDirections, site } from "@/lib/content";
 import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/research",
   title: "Research",
-  description: "Research by Felix Oyeleke: automated boulder detection in side-scan sonar with deep learning, machine learning for coastal flood risk, conference presentations, and technical experiments in sonar processing.",
+  description: "Research by Felix Oyeleke: automated boulder detection in side-scan sonar with deep learning, machine learning for coastal flood risk, publications and conference presentations, and technical experiments in sonar processing.",
 });
 
 const collectionJsonLd = {
@@ -31,7 +32,6 @@ export default function ResearchPage() {
         title={
           <>
             Research and{" "}
-            <br />
             technical experiments.
           </>
         }
@@ -68,16 +68,26 @@ export default function ResearchPage() {
         </div>
       </PageSection>
 
-      <PageSection title="Conference presentations">
-        <div className="prose">
-          <ul>
-            <li>
-              <strong>Canadian Hydrographic Conference 2024</strong>, St. John’s Convention Centre. Poster: “Automated
-              Boulder Detection on Side-Scan Mosaics using YOLO-based Deep Learning Model”.{" "}
-              <Link href="/projects/automated-boulder-detection">Read the research summary</Link>.
+      <PageSection title="Publications" id="publications">
+        <PublicationList />
+      </PageSection>
+
+      <PageSection title="Research directions">
+        <p className="section-lede">
+          The questions my next papers will take on: AI for scientific sensing, signal processing and data fusion,
+          from the seabed to orbit.
+        </p>
+        <ol className="direction-list">
+          {researchDirections.map((item, i) => (
+            <li key={item.title}>
+              <span className="interest-index" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="interest-title">{item.title}</span>
+              <span className="interest-line">{item.line}</span>
             </li>
-          </ul>
-        </div>
+          ))}
+        </ol>
       </PageSection>
 
       <PageSection title="Applied research in software">

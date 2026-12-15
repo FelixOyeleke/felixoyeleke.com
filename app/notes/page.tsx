@@ -18,7 +18,6 @@ export default function NotesPage() {
         title={
           <>
             Experiments, systems{" "}
-            <br />
             and useful details.
           </>
         }

@@ -71,6 +71,111 @@ export const building: Venture[] = [
   },
 ];
 
+/** Home page "Interests": what Felix works on, drawn from the Research page, the About page and his current role. */
+/* Four broad areas, each led by an image from Felix's own work (after the research-area cards on jankautz.com). */
+export const interests: { title: string; line: string; image: string; alt: string }[] = [
+  {
+    title: "Spatial intelligence",
+    line: "Computer vision and spatial data systems that find and map what matters in imagery, sonar and sensor data.",
+    image: "/images/interests/spatial.jpg",
+    alt: "Side-scan sonar survey lines on a map",
+  },
+  {
+    title: "Physics-aware learning",
+    line: "Neural networks that build in how a sensor actually sees, so their results hold up to expert review.",
+    image: "/images/interests/physics.jpg",
+    alt: "Raw side-scan sonar showing the acoustic shadow of the seabed",
+  },
+  {
+    title: "Grounded generative AI",
+    line: "Generative models and agents tied to real data: synthetic training sets, reporting and grounded assistants.",
+    image: "/images/interests/generative.jpg",
+    alt: "The same sonar broken into a grid of visual tokens",
+  },
+  {
+    title: "AI in the boardroom",
+    line: "How boards weigh evidence, risk and return on technology and AI, and turn decisions into programs that deliver.",
+    image: "/images/interests/boardroom.svg",
+    alt: "Bar chart of options with one selected for investment",
+  },
+];
+
+/** Research page "Publications", newest first. Add one entry per paper, poster, thesis or report. */
+export type Publication = {
+  title: string;
+  authors: string[];
+  venue: string;
+  year: number;
+  type: "Journal article" | "Conference paper" | "Poster" | "Thesis" | "Technical report";
+  /** Short venue tag shown on the paper thumbnail, e.g. "CHC 2024". */
+  label: string;
+  links: { label: string; href: string }[];
+};
+
+export const publications: Publication[] = [
+  {
+    title: "Automated Boulder Detection on Side-Scan Mosaics using YOLO-based Deep Learning Model",
+    authors: ["Felix Oyeleke"],
+    venue: "Canadian Hydrographic Conference (CHC 2024), St. John’s, Newfoundland and Labrador",
+    year: 2024,
+    type: "Poster",
+    label: "CHC 2024",
+    links: [{ label: "Research summary", href: "/projects/automated-boulder-detection" }],
+  },
+];
+
+/** Manuscripts under way, listed under Publications until they are accepted. Keep the status honest. */
+export type WorkInProgress = {
+  title: string;
+  status: "In preparation" | "Submitted" | "Under review";
+  /** Tag on the paper thumbnail; the venue once one is confirmed. */
+  label: string;
+  summary: string;
+};
+
+export const workInProgress: WorkInProgress[] = [
+  {
+    title:
+      "Does Bathymetry Help Boulder Detection Generalise Across Surveys? Effects of Sensor Resolution and Site Shift",
+    status: "In preparation",
+    label: "Manuscript",
+    summary:
+      "Fusing side-scan sonar with bathymetry, and testing how detection holds up across surveys, bathymetric resolutions and registration error.",
+  },
+  {
+    title:
+      "Who Is Responsible When AI Makes the Decision? AI Decision Authority, Human Control and Role-Based Accountability in Project Management",
+    status: "In preparation",
+    label: "Manuscript",
+    summary:
+      "How accountability shifts as AI moves from advising to deciding, tested with a vignette experiment on advisory, delegated and autonomous decisions.",
+  },
+];
+
+/** Research page "Research directions": the questions the next papers will take on. Not manuscripts. */
+export const researchDirections: { title: string; line: string }[] = [
+  {
+    title: "Sensor artefacts in satellite imagery",
+    line: "Self-supervised detection of noise, artefacts and sensor degradation for image quality assessment.",
+  },
+  {
+    title: "Cross-sensor generalisation",
+    line: "Models that carry over between Landsat and Sentinel-2 despite differences in resolution and spectral response.",
+  },
+  {
+    title: "SAR iceberg detection",
+    line: "Iceberg detection in synthetic aperture radar that holds up across seasons and regions.",
+  },
+  {
+    title: "Physics-informed signal reconstruction",
+    line: "Physics-informed learning for denoising, reconstructing and correcting degraded scientific signals.",
+  },
+  {
+    title: "Cross-domain sensor intelligence",
+    line: "Quality assessment and data fusion that transfer across sonar, seismic, LiDAR and radar.",
+  },
+];
+
 export type NoteTopic = {
   slug: string;
   label: string;
@@ -257,11 +362,12 @@ export type Project = {
   logo?: BrandLogo;
 };
 
+/** Same order as the home page "Building" list, with finished research last. */
 export const projects: Project[] = [
-  { title: "Dolphin Explorer", summary: "Desktop software for marine survey data: XTF, JSF and SEG-Y import, 2D/3D mapping, sidescan waterfall review, sub-bottom interpretation and a node-based processing pipeline.", tags: ["C++20", "Qt 6", "OpenGL", "GDAL"], href: "/projects/dolphin-explorer", featured: true, logo: brandLogos.dolphinExplorer },
-  { title: "Automated Boulder Detection", summary: "Master’s research applying YOLO-based deep learning to find boulders in side-scan sonar mosaics, presented at the Canadian Hydrographic Conference 2024.", tags: ["Computer vision", "YOLO", "Side-scan sonar", "Research"], href: "/projects/automated-boulder-detection", featured: true },
-  { title: "Altair Studio", summary: "Real estate photography and videography, including drone shots that help properties stand out online.", tags: ["Real Estate", "Photography", "Videography", "Drone"], href: "/projects/altair-studio", logo: brandLogos.altairStudio },
   { title: "St. John’s Properties", summary: "Live MLS®-powered real estate platform for Newfoundland — listing search, neighbourhood market data and buyer tools.", tags: ["Next.js", "TypeScript", "PostgreSQL", "PostGIS", "CREA DDF"], href: "/projects/st-johns-properties", featured: true, logo: brandLogos.stJohnsProperties },
+  { title: "Dolphin Explorer", summary: "Desktop software for marine survey data: XTF, JSF and SEG-Y import, 2D/3D mapping, sidescan waterfall review, sub-bottom interpretation and a node-based processing pipeline.", tags: ["C++20", "Qt 6", "OpenGL", "GDAL"], href: "/projects/dolphin-explorer", featured: true, logo: brandLogos.dolphinExplorer },
+  { title: "Altair Studio", summary: "Real estate photography and videography, including drone shots that help properties stand out online.", tags: ["Real Estate", "Photography", "Videography", "Drone"], href: "/projects/altair-studio", logo: brandLogos.altairStudio },
+  { title: "Automated Boulder Detection", summary: "Master’s research applying YOLO-based deep learning to find boulders in side-scan sonar mosaics, presented at the Canadian Hydrographic Conference 2024.", tags: ["Computer vision", "YOLO", "Side-scan sonar", "Research"], href: "/projects/automated-boulder-detection", featured: true },
   { title: "AI & Automation Tools", summary: "A collection of tools and scripts for data processing, AI-assisted workflows and productivity.", tags: ["Python", "AI/ML", "Automation", "APIs"], featured: true },
 ];
 export type Post = {
@@ -310,7 +416,7 @@ export const posts: Post[] = [
     date: "2026-10",
     href: "/blog/from-survey-vessel-to-useful-map",
     opening: "A useful map is the final frame of a much longer chain of decisions made offshore…",
-    thumbnail: "/images/research/sonar-token-flow.svg",
+    thumbnail: "/images/projects/dolphin-explorer-survey-map.webp",
   },
   {
     title: "Asking prices are not sold prices",
@@ -332,7 +438,7 @@ export const posts: Post[] = [
     date: "2026-08",
     href: "/blog/buying-an-older-home-in-newfoundland",
     opening: "Older homes can have character, good locations and hidden work in equal measure…",
-    thumbnail: "/images/projects/st-johns-properties-home.webp",
+    thumbnail: "/images/blog/older-home-thumb.jpg",
   },
   {
     title: "The difference between a demo and a production tool",
@@ -343,7 +449,7 @@ export const posts: Post[] = [
     date: "2026-07",
     href: "/blog/demo-to-production-tool",
     opening: "A demo proves that something is possible. A production tool proves that people can depend on it…",
-    thumbnail: "/images/research/sonar-tiles-thumb.svg",
+    thumbnail: "/images/projects/dolphin-explorer-sub-bottom-3d.webp",
   },
   {
     title: "Visual tokenization of sonar data",

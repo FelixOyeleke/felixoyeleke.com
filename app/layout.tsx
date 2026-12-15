@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={personJsonLd} />
         <JsonLd data={websiteJsonLd} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <SiteHeader />
         <div className="page-shell">{children}</div>
         <SiteFooter />

@@ -17,7 +17,6 @@ export default function ProjectsPage() {
         title={
           <>
             Tools that make{" "}
-            <br />
             complex work clearer.
           </>
         }

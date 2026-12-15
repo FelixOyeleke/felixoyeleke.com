@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   path: "/about",
   title: "About",
   description:
-    "About Felix Oyeleke: from sales in Nigeria to offshore geophysics, ocean mapping research at Memorial University, marine survey software and a Newfoundland real estate business. Now an MBA candidate in St. John's.",
+    "About Felix Oyeleke: from sales in Nigeria to offshore geophysics, ocean mapping research at Memorial University, marine survey software and a Newfoundland real estate business. Now an Ocean Data Specialist at the Marine Institute and an MBA candidate in St. John's.",
   type: "profile",
 });
 
@@ -34,7 +34,6 @@ export default function AboutPage() {
         title={
           <>
             Strategy, technology{" "}
-            <br />
             and the ability to build.
           </>
         }
@@ -65,16 +64,17 @@ export default function AboutPage() {
           <h3>Offshore survey</h3>
           <p>
             In 2017 I worked as a product, depot and jetty officer with Nigeria&apos;s Department of Petroleum Resources,
-            keeping inspection records, EIA documentation and compliance reports. The same year I joined Brone Offshore
-            Survey as a graduate geoscience intern. Over five years there I worked as a geophysicist and survey engineer,
-            then as project manager and QC geophysicist, responsible for quality control, risk and client communication
-            on survey projects. I also served as party chief on a bathymetric survey for Samsung Heavy Industries in
-            Lagos.
+            keeping inspection records, EIA documentation and compliance reports. In 2018 I joined Brone Survey, where
+            over four and a half years I worked as a geophysicist and survey engineer, processing multibeam, single-beam,
+            sub-bottom, magnetometer and side-scan data, then as project manager and QC geophysicist on Niger Delta
+            projects for Chevron, Sterling Oil and AMNI, including positioning support for Chevron&apos;s Escravos SPM
+            installation. I also served as party chief on a bathymetric survey for Samsung Heavy Industries in Lagos.
           </p>
           <p>
-            From 2022 to 2023 I was geophysical project manager at Pisces Offshore, running geophysical and hydrographic
-            projects from planning to delivery: teams, equipment and schedules, budgets and tenders, change control and
-            risk registers.
+            From 2022 to 2023 I was geophysical project manager at Pisces Offshore, running geophysical, seabed clearance
+            and pre-pipelay survey programs for Shell, ExxonMobil and AMNI, including programs over $5M: teams,
+            equipment and schedules, budgets and tenders, change control and risk registers. Tightening the QC process
+            cut QC cycle time by 10–20%.
           </p>
 
           <h3>Ocean mapping in Canada</h3>
@@ -88,8 +88,9 @@ export default function AboutPage() {
           <p>
             From late 2024 to the end of 2025 I worked as a geophysicist at XOCEAN, delivering surveys from uncrewed
             surface vessels for energy and offshore wind clients: side-scan sonar, magnetometer, sub-bottom profiler and
-            UXO work. That included seabed and UXO interpretation for four Equinor offshore wind areas in the North Sea,
-            where I built side-scan mosaics, ran anomaly reviews and standardized how QC evidence was recorded. In
+            UXO work. That included seabed and UXO interpretation across Equinor&apos;s offshore wind portfolio (Dogger
+            Bank A, B and C, Sheringham Shoal, Dudgeon and Hywind), where I built Python workflows for the survey data,
+            built side-scan mosaics, ran anomaly reviews and standardized how QC evidence was recorded. In
             2025 I also worked part-time at the Marine Institute, processing and delivering hydrographic data to the
             Canadian Hydrographic Service and the IHO Data Centre for Digital Bathymetry with partners CIDCO and BCIT.
           </p>
@@ -116,8 +117,17 @@ export default function AboutPage() {
 
           <h3>Now</h3>
           <p>
-            In 2026 I started an MBA at Memorial University, with a School of Graduate Studies scholarship. I hold the
-            PMP and the Professional Scrum Master I, and I&apos;m an ISO 9001 internal auditor. What interests me most
+            In December 2026 I joined The Launch at the Marine Institute as an Ocean Data Specialist. I develop
+            deep-learning and computer vision models for ocean science and monitoring, turning underwater imagery, video
+            and sensor data from AUVs, ROVs, ASVs and buoys into operational data products for research, engineering
+            and industry partners.
+          </p>
+          <p>
+            I&apos;m also Associate Director of Programs at the Project Management Institute&apos;s Newfoundland &amp;
+            Labrador Chapter, leading programming for the province&apos;s project management community, including the
+            annual Project Management Symposium. In August 2026 I started an MBA at Memorial University, with a School
+            of Graduate Studies scholarship. I hold the PMP and the Professional Scrum Master I, and I&apos;m an ISO 9001
+            internal auditor. What interests me most
             now is where technology, data and management meet: how organizations use data to make decisions, how new
             tools get adopted, and how projects are run well.
           </p>

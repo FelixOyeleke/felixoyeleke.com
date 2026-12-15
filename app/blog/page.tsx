@@ -19,7 +19,6 @@ export default function BlogPage() {
         title={
           <>
             Notes on the work{" "}
-            <br />
             behind the work.
           </>
         }
