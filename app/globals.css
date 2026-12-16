@@ -863,6 +863,8 @@ a:hover > * > .card-go {
 .interest-image {
   display: block;
   width: 100%;
+  /* The width/height attributes only reserve space; keep the card square */
+  height: auto;
   aspect-ratio: 1;
   margin-bottom: 12px;
   border: 1px solid var(--card-border);
