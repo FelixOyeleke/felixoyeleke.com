@@ -167,6 +167,9 @@ export default function BoulderDetectionPage() {
             <Link href="/research">All research</Link>
           </li>
           <li>
+            <Link href="/research/sonar-foundation-model">SonarFM: a foundation model for side-scan sonar</Link>
+          </li>
+          <li>
             <Link href="/blog/understanding-side-scan-sonar-processing">Understanding side-scan sonar processing</Link>
           </li>
           <li>

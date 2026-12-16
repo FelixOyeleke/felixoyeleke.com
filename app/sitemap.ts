@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/notes",
     "/research",
+    "/research/sonar-foundation-model",
     "/links",
   ];
   const detail = [...projects, ...posts].flatMap((item) =>

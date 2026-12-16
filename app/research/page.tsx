@@ -8,7 +8,7 @@ import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   path: "/research",
   title: "Research",
-  description: "Research by Felix Oyeleke: automated boulder detection in side-scan sonar with deep learning, machine learning for coastal flood risk, publications and conference presentations, and technical experiments in sonar processing.",
+  description: "Research by Felix Oyeleke: SonarFM, a foundation model for side-scan sonar, automated boulder detection in side-scan sonar with deep learning, machine learning for coastal flood risk, publications and conference presentations, and technical experiments in sonar processing.",
 });
 
 const collectionJsonLd = {
@@ -41,6 +41,24 @@ export default function ResearchPage() {
           applying machine learning to survey data.
         </p>
       </PageIntro>
+
+      <PageSection title="Current programme">
+        <div className="projects-list">
+          <PageList
+            items={[
+              {
+                key: "sonarfm",
+                label: "In planning",
+                title: "SonarFM: a foundation model for side-scan sonar",
+                summary:
+                  "A self-supervised model that learns the acoustic structure of the seabed from unlabelled sonar, a benchmark that tests it on surveys it has never seen, and language-guided tools built on it.",
+                tags: ["Foundation models", "Self-supervised learning", "Side-scan sonar"],
+                href: "/research/sonar-foundation-model",
+              },
+            ]}
+          />
+        </div>
+      </PageSection>
 
       <PageSection title="Academic research">
         <div className="projects-list">
