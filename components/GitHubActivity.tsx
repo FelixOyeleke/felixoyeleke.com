@@ -67,6 +67,8 @@ export async function GitHubActivity() {
       </div>
       <div className="github-calendars">
         <div className="github-calendar">
+          {/* On phones the calendar keeps a readable size and scrolls sideways, opening on the latest months */}
+          <div className="github-calendar-scroll">
           <svg
             className="github-calendar-svg"
             viewBox={`0 0 ${width} ${height}`}
@@ -110,6 +112,7 @@ export async function GitHubActivity() {
                 </rect>
               ))}
           </svg>
+          </div>
           <span className="github-calendar-label">
             Combined activity {"·"}{" "}
             {githubAccounts.map((username, index) => (

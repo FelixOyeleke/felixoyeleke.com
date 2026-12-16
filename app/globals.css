@@ -3103,3 +3103,32 @@ main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-se
 .resume-panel h2 { font-size: 17px; }
 .inner-page .page-intro p, .inner-page .page-intro > p, .article-header .article-lede { font-size: 15px; }
 .hub-tile .hub-title, .hub-post .hub-title, main .hub-title { font-size: 14px; }
+
+/* Phone QC fixes (Dec 2026) */
+@media (max-width: 640px) {
+  /* GitHub calendar: readable cells that scroll sideways, opening on the most recent months */
+  .github-calendar-scroll { overflow-x: auto; direction: rtl; -webkit-overflow-scrolling: touch; scrollbar-width: thin; margin: 0 -16px; padding: 0 16px 6px; }
+  .github-calendar-scroll .github-calendar-svg { direction: ltr; width: 680px; max-width: none; }
+  /* Footer links: full-height tap targets */
+  .footer-links { gap: 0 4px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; justify-content: center; }
+  .footer-links a:first-child { padding-left: 0; justify-content: flex-start; }
+  /* Standalone links ("All posts ›", "‹ All posts", "More about me ›"): at least 44px tall */
+  .section-link, a.section-link, .back-link, .wordmark { display: inline-flex; align-items: center; min-height: 44px; }
+  .tile-badge { font-size: 11px; }
+}
+.links-social { gap: 4px 10px; }
+.links-social a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 6px; }
+@media (max-width: 640px) {
+  .github-calendar-label a { display: inline-block; padding: 12px 0; }
+}
+@media (max-width: 640px) {
+  .section-link, a.section-link, .back-link { gap: .3em; }
+  .footer-links { gap: 0 18px; }
+  .footer-links a, .footer-links a:first-child { padding: 0; justify-content: flex-start; min-width: 44px; }
+}
+@media (max-width: 640px) {
+  .footer-links { gap: 0 2px; margin-left: -8px; }
+  .footer-links a, .footer-links a:first-child { min-width: 0; padding: 0 8px; }
+  .github-calendar-scroll { margin: 0; padding: 0 0 6px; }
+}
