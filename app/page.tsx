@@ -80,7 +80,7 @@ export default function HomePage() {
           {interests.map((item, i) => (
             <li key={item.title}>
               <span className="interest-media">
-                <img className="interest-image" src={item.image} alt={item.alt} loading="lazy" />
+                <img className="interest-image" src={item.image} alt={item.alt} width={480} height={480} loading="lazy" decoding="async" />
                 <span className="interest-index" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>

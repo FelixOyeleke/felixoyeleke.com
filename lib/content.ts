@@ -77,19 +77,19 @@ export const interests: { title: string; line: string; image: string; alt: strin
   {
     title: "Spatial intelligence",
     line: "Computer vision and spatial data systems that find and map what matters in imagery, sonar and sensor data.",
-    image: "/images/interests/spatial.jpg",
+    image: "/images/interests/spatial.webp",
     alt: "Side-scan sonar survey lines on a map",
   },
   {
     title: "Physics-aware learning",
     line: "Neural networks that build in how a sensor actually sees, so their results hold up to expert review.",
-    image: "/images/interests/physics.jpg",
+    image: "/images/interests/physics.webp",
     alt: "Raw side-scan sonar showing the acoustic shadow of the seabed",
   },
   {
     title: "Grounded generative AI",
     line: "Generative models and agents tied to real data: synthetic training sets, reporting and grounded assistants.",
-    image: "/images/interests/generative.jpg",
+    image: "/images/interests/generative.webp",
     alt: "The same sonar broken into a grid of visual tokens",
   },
   {
