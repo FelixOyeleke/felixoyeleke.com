@@ -48,7 +48,7 @@ export default function AboutPage() {
             of how I got here: sales, geoscience, offshore survey work, ocean mapping research, software and business.
           </p>
 
-          <h3>Sales and geoscience</h3>
+          <h2>Sales and geoscience</h2>
           <p>
             My first job was in sales. I joined Goodness and Mercy Food in Nigeria as a sales representative in 2008 and
             became sales manager in 2012, responsible for ₦15–30 million in monthly revenue and the supplier
@@ -61,7 +61,7 @@ export default function AboutPage() {
             and risk maps in ArcGIS and QGIS.
           </p>
 
-          <h3>Offshore survey</h3>
+          <h2>Offshore survey</h2>
           <p>
             In 2017 I worked as a product, depot and jetty officer with Nigeria&apos;s Department of Petroleum Resources,
             keeping inspection records, EIA documentation and compliance reports. In 2018 I joined Brone Survey, where
@@ -77,7 +77,7 @@ export default function AboutPage() {
             cut QC cycle time by 10–20%.
           </p>
 
-          <h3>Ocean mapping in Canada</h3>
+          <h2>Ocean mapping in Canada</h2>
           <p>
             In Canada I studied for a Master of Applied Ocean Technology in Ocean Mapping at Memorial University&apos;s
             Marine Institute. My capstone research used deep learning to{" "}
@@ -95,7 +95,7 @@ export default function AboutPage() {
             Canadian Hydrographic Service and the IHO Data Centre for Digital Bathymetry with partners CIDCO and BCIT.
           </p>
 
-          <h3>Software</h3>
+          <h2>Software</h2>
           <p>
             Since 2024 I have been building <Link href="/projects/dolphin-explorer">Dolphin Explorer</Link>, desktop
             software in C++ and Qt for importing, viewing, processing and interpreting sidescan, sub-bottom and
@@ -103,7 +103,7 @@ export default function AboutPage() {
             questions on the <Link href="/blog">blog</Link>.
           </p>
 
-          <h3>Business</h3>
+          <h2>Business</h2>
           <p>
             I&apos;m a licensed REALTOR® with eXp Realty in Newfoundland and Labrador, and I founded{" "}
             <Link href="/projects/st-johns-properties">St. John&apos;s Properties</Link>, a real estate business built on
@@ -115,7 +115,7 @@ export default function AboutPage() {
             .
           </p>
 
-          <h3>Now</h3>
+          <h2>Now</h2>
           <p>
             In December 2026 I joined The Launch at the Marine Institute as an Ocean Data Specialist. I develop
             deep-learning and computer vision models for ocean science and monitoring, turning underwater imagery, video

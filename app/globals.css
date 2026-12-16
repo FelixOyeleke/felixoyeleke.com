@@ -1893,7 +1893,7 @@ a:hover > * > .card-go {
   --ink: #f5f5f5;
   --body-text: #d4d4d4;
   --muted: #a3a3a3;
-  --soft: #737373;
+  --soft: #8a8a8a; /* 5.2:1 on cards, 5.7:1 on the page */
   --rule: #262626;
   --grid: #1c1c1c;
   --field-bg: #121212;
@@ -1914,7 +1914,7 @@ a:hover > * > .card-go {
   --ink: #171717;
   --body-text: #404040;
   --muted: #666666;
-  --soft: #737373;
+  --soft: #6b6b6b; /* 4.9:1 on cards, 5.2:1 on the page */
   --rule: #e5e5e5;
   --grid: #ececec;
   --field-bg: #ffffff;
@@ -2306,8 +2306,10 @@ a.page-list-item:hover,
 
 .prose li + li { margin-top: 8px; }
 
-.prose h3 {
+/* About uses h2 for its sections (so headings don't skip a level); they keep the h3 look */
+.prose :is(h2, h3) {
   margin: 36px 0 12px;
+  line-height: inherit;
   font-size: 19px;
   font-weight: 500;
   letter-spacing: -.008em;
@@ -2362,7 +2364,7 @@ h2,
 .article-body p,
 .article-body li,
 .article-body .status-list li { font-size: 15.5px; line-height: 1.65; }
-.prose h3,
+.prose :is(h2, h3),
 .article-body h3 { font-size: 17px; }
 .article-body h2 { font-size: 21px; }
 
@@ -2421,7 +2423,7 @@ h2,
 h2,
 .hub-label,
 .article-body h2,
-.prose h3,
+.prose :is(h2, h3),
 .article-body h3,
 .subscribe h2 { font-weight: 450; letter-spacing: -.01em; }
 .hub-title, .hub-tile .hub-title, .hub-post .hub-title, .blog-card-title, .page-list-item h3, .projects-list .page-list-item h3, .interest-title, .pub-title, .detail-card h3 { font-weight: 450; letter-spacing: -.005em; }
@@ -2501,7 +2503,7 @@ h2, .hub-label, .article-body h2 { font-size: 18px; }
    ========================================================================== */
 main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .links-page h1 { font-size: 26px; }
 main h2, .hub-label, .article-body h2, .subscribe h2 { font-size: 18px; }
-.prose h3, .article-body h3 { font-size: 16px; }
+.prose :is(h2, h3), .article-body h3 { font-size: 16px; }
 .page-intro p, .article-lede, p.article-lede { font-size: 16px; }
 .section-lede, .prose p, .prose li, .article-body p, .article-body li, .hub-intro p, .status-list span, .tldr { font-size: 15px; }
 .hub-title, .page-list-item h3, .projects-list .page-list-item h3, .blog-card-title, .interest-title, .pub-title, .links-title { font-size: 15px; }
@@ -2522,7 +2524,7 @@ main h2, .hub-label, .article-body h2, .subscribe h2 { font-size: 18px; }
 body { font-size: 14px; }
 main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .links-page h1 { font-size: 24px; }
 main h2, .hub-label, .article-body h2, .subscribe h2 { font-size: 17px; }
-.prose h3, .article-body h3 { font-size: 15px; }
+.prose :is(h2, h3), .article-body h3 { font-size: 15px; }
 .page-intro p, .article-lede, p.article-lede { font-size: 15px; }
 .section-lede, main .section-lede, .page-section .section-lede, .prose p, .prose li, .article-body p, .article-body li, .article-body .status-list li, .hub-intro p, .status-list span, .tldr { font-size: 14px; }
 .hub-title, .page-list-item h3, .projects-list .page-list-item h3, .blog-card-title, .interest-title, .pub-title, .links-title, .section-link, a.section-link { font-size: 14px; }

@@ -171,7 +171,7 @@ export default function DolphinExplorerPage() {
       </div>
 
       <figure className="article-figure">
-        <video autoPlay muted loop playsInline preload="metadata" width={1120} height={810} aria-label="Building a processing graph in Dolphin Explorer by connecting a sidescan input node to a TVG correction node">
+        <video autoPlay muted loop playsInline preload="metadata" width={1120} height={810} poster="/images/projects/dolphin-explorer-node-graph-poster.webp" aria-label="Building a processing graph in Dolphin Explorer by connecting a sidescan input node to a TVG correction node">
           <source src="/videos/dolphin-explorer-node-graph.mp4" type="video/mp4" />
         </video>
         <figcaption>Connecting nodes in the processing graph: a sidescan input feeding a time-varying gain correction.</figcaption>
