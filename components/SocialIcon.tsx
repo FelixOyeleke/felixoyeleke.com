@@ -13,7 +13,7 @@ const brandPaths = {
 
 export type SocialName = keyof typeof brandPaths | "email";
 
-export function SocialIcon({ name, size = 20 }: { name: SocialName; size?: number }) {
+export function SocialIcon({ name, size = 16 }: { name: SocialName; size?: number }) {
   if (name === "email") {
     return (
       <svg className="social-icon" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
@@ -21,7 +21,7 @@ export function SocialIcon({ name, size = 20 }: { name: SocialName; size?: numbe
           d="M3.75 5.25h16.5a1.5 1.5 0 0 1 1.5 1.5v10.5a1.5 1.5 0 0 1-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5V6.75a1.5 1.5 0 0 1 1.5-1.5Zm-1.2 1.4L12 13.4l9.45-6.75"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.8"
           strokeLinejoin="round"
         />
       </svg>

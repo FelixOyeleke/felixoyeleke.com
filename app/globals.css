@@ -696,12 +696,13 @@ a:hover > * > .card-go {
   white-space: nowrap;
 }
 
-/* Contact and social links: one-colour brand icons with 44px tap areas, so all seven fit on one line on a phone */
+/* Contact and social links: small one-colour brand icons, sized to sit with the 12–13px footer text.
+   Phones get 44px tap areas; all seven still fit on one line. */
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 2px;
-  margin: 0 -12px 0 0;
+  gap: 4px;
+  margin: 0 -8px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -709,8 +710,8 @@ a:hover > * > .card-go {
 .footer-links a {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   color: var(--muted);
   transition: color .2s var(--ease);
 }
@@ -1873,7 +1874,8 @@ a:hover > * > .card-go {
   .article-figure img,
   .article-figure video { border-radius: var(--radius); }
   .site-footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding: 20px 0; }
-  .footer-links { margin: 0 0 0 -12px; }
+  .footer-links { gap: 0; margin: 0 0 0 -14px; }
+  .footer-links a { width: 44px; height: 44px; }
 }
 
 /* ==========================================================================
