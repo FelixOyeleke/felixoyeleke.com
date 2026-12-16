@@ -1679,11 +1679,8 @@ a:hover > * > .card-go {
   padding-left: 20px;
 }
 
-/* Motion: the page eases in, then sections rise into place as they scroll into view */
-
-@keyframes page-in {
-  from { opacity: 0; transform: translateY(16px); }
-}
+/* Motion: sections rise into place as they scroll into view. What is on screen when the page opens
+   shows straight away (no page-wide fade-in), so the first view is never half-transparent. */
 
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(40px); }
@@ -1694,8 +1691,6 @@ a:hover > * > .card-go {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  main { animation: page-in .9s cubic-bezier(.28, .11, .32, 1) both; }
-
   @supports (animation-timeline: view()) {
     .hub-section, .page-section, .detail-card, .page-list-item, .stat-row > div, .article-figure, .cta-panel, .blog-feature {
       animation: rise-in linear both;

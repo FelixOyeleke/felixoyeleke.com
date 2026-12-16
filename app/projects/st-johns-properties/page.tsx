@@ -16,7 +16,15 @@ function Screenshot({ src, alt, caption }: { src: string; alt: string; caption: 
   return (
     <figure className="article-figure">
       <a href={SITE_URL} target="_blank" rel="noreferrer">
-        <img src={src} width={1440} height={src.includes("market") ? 800 : 754} alt={alt} loading="lazy" />
+        <img
+          src={src}
+          srcSet={`${src.replace(".webp", "-800.webp")} 800w, ${src} 1440w`}
+          sizes="(max-width: 1020px) calc(100vw - 32px), 980px"
+          width={1440}
+          height={src.includes("market") ? 800 : 754}
+          alt={alt}
+          loading="lazy"
+        />
       </a>
       <figcaption>{caption}</figcaption>
     </figure>

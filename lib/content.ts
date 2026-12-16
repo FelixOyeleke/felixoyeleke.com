@@ -362,7 +362,7 @@ export const posts: Post[] = [
     date: "2026-11",
     href: "/blog/understanding-side-scan-sonar-processing",
     opening: "A raw side-scan record is not yet a picture of the seabed…",
-    thumbnail: "/images/research/sidescan-waterfall-thumb.webp",
+    thumbnail: "/images/thumbs/sidescan-waterfall-144.webp",
   },
   {
     title: "Recognising the same house twice",
@@ -373,7 +373,7 @@ export const posts: Post[] = [
     date: "2026-11",
     href: "/blog/recognising-the-same-house-twice",
     opening: "A listing feed tells you what is for sale today…",
-    thumbnail: "/images/projects/st-johns-properties-home.webp",
+    thumbnail: "/images/thumbs/st-johns-properties-home-144.webp",
   },
   {
     title: "From survey vessel to useful map",
@@ -384,7 +384,7 @@ export const posts: Post[] = [
     date: "2026-10",
     href: "/blog/from-survey-vessel-to-useful-map",
     opening: "A useful map is the final frame of a much longer chain of decisions made offshore…",
-    thumbnail: "/images/projects/dolphin-explorer-survey-map.webp",
+    thumbnail: "/images/thumbs/dolphin-explorer-survey-map-144.webp",
   },
   {
     title: "Asking prices are not sold prices",
@@ -395,7 +395,7 @@ export const posts: Post[] = [
     date: "2026-09",
     href: "/blog/asking-prices-are-not-sold-prices",
     opening: "A market page can look precise while still answering the wrong question…",
-    thumbnail: "/images/projects/st-johns-properties-market.webp",
+    thumbnail: "/images/thumbs/st-johns-properties-market-144.webp",
   },
   {
     title: "Buying an older home in Newfoundland",
@@ -406,7 +406,7 @@ export const posts: Post[] = [
     date: "2026-08",
     href: "/blog/buying-an-older-home-in-newfoundland",
     opening: "Older homes can have character, good locations and hidden work in equal measure…",
-    thumbnail: "/images/blog/older-home-thumb.jpg",
+    thumbnail: "/images/thumbs/older-home-144.webp",
   },
   {
     title: "The difference between a demo and a production tool",
@@ -417,7 +417,7 @@ export const posts: Post[] = [
     date: "2026-07",
     href: "/blog/demo-to-production-tool",
     opening: "A demo proves that something is possible. A production tool proves that people can depend on it…",
-    thumbnail: "/images/projects/dolphin-explorer-sub-bottom-3d.webp",
+    thumbnail: "/images/thumbs/dolphin-explorer-sub-bottom-3d-144.webp",
   },
   {
     title: "Visual tokenization of sonar data",

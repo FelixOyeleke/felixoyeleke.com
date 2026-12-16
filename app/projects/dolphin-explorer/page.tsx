@@ -13,7 +13,15 @@ export const metadata = pageMetadata({
 function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (
     <figure className="article-figure">
-      <img src={src} width={1600} height={870} alt={alt} loading="lazy" />
+      <img
+        src={src}
+        srcSet={`${src.replace(".webp", "-800.webp")} 800w, ${src} 1600w`}
+        sizes="(max-width: 1020px) calc(100vw - 32px), 980px"
+        width={1600}
+        height={870}
+        alt={alt}
+        loading="lazy"
+      />
       <figcaption>{caption}</figcaption>
     </figure>
   );
