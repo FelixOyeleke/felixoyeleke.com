@@ -139,17 +139,7 @@ input:-webkit-autofill:focus {
 
 h1, h2, h3, p { margin-top: 0; }
 
-h1,
-h2,
-h3,
-.wordmark,
-.hub-title,
-.cover-title,
-.blog-feature-title,
-.product-price,
-.info-price,
-.tile-name,
-.stat-row dd strong {
+h1, h2, h3, .wordmark, .hub-title, .blog-feature-title, .stat-row dd strong {
   font-family: var(--font-display);
   /* Jakarta's word spaces are narrow; open them slightly */
   word-spacing: .03em;
@@ -418,14 +408,7 @@ h2 {
 /* Cards: one surface for every card on the site. A hairline edge keeps them crisp
    on the black page; linked cards brighten and their arrow button fills on hover. */
 
-.detail-card,
-.page-list-item,
-.hub-tile,
-.resume-panel,
-.stat-row > div,
-.tldr,
-.blog-feature,
-.product-card {
+.detail-card, .page-list-item, .hub-tile, .resume-panel, .stat-row > div, .tldr, .blog-feature {
   border: 1px solid var(--card-border);
   background: var(--card);
   box-shadow: var(--card-shine);
@@ -713,21 +696,29 @@ a:hover > * > .card-go {
   white-space: nowrap;
 }
 
+/* Contact and social links: one-colour brand icons with 44px tap areas, so all seven fit on one line on a phone */
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 4px 20px;
+  gap: 2px;
+  margin: 0 -12px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .footer-links a {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
-  text-decoration: none;
   transition: color .2s var(--ease);
 }
 
-.footer-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.footer-links a:hover,
+.footer-links a:focus-visible { color: var(--ink); }
+
+.social-icon { display: block; }
 
 /* Home page: intro, then tiles. Everything on the site hangs from one left edge,
    shared with the wordmark in the header, and leaves open space on the right. */
@@ -1594,55 +1585,6 @@ a:hover > * > .card-go {
 
 .blog-feature + .page-section { margin-top: 96px; }
 
-/* Store: product cards with the price and buy button along the bottom */
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.product-card {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  border-radius: var(--radius-lg);
-}
-
-.product-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.product-kind {
-  padding: 5px 12px;
-  border-radius: 980px;
-  background: var(--card-raised);
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.product-card h2 {
-  margin-bottom: 8px;
-  font-size: 19px;
-  letter-spacing: -.008em;
-}
-
-.product-card h2 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.product-card h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-.product-card .product-more {
-  display: inline-block;
-  margin-top: 14px;
-  font-size: 15px;
-}
-
 .fine-print {
   margin-top: 40px;
   padding-top: 20px;
@@ -1654,31 +1596,6 @@ a:hover > * > .card-go {
 
 .fine-print a { color: var(--muted); text-underline-offset: 3px; }
 
-.product-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.product-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: auto;
-  padding-top: 24px;
-}
-
-.product-foot .button-link { min-height: 38px; margin-left: auto; padding: 8px 16px; font-size: 14px; }
-
-.product-price {
-  color: var(--ink);
-  font-size: 21px;
-  font-weight: 500;
-  letter-spacing: -.006em;
-}
-
 .button-link--soon,
 .button-link--soon:hover {
   background: var(--card-raised);
@@ -1686,359 +1603,6 @@ a:hover > * > .card-go {
   color: var(--muted);
   cursor: default;
 }
-
-/* Store toolbar: availability filter, sort menu and grid/list switch */
-
-.store-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.store-toolbar-end {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.segmented {
-  display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--card-border);
-  border-radius: 980px;
-  background: var(--card);
-}
-
-.segmented button {
-  display: inline-grid;
-  place-items: center;
-  padding: 7px 14px;
-  border: 0;
-  border-radius: 980px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 14px;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color .2s var(--ease), color .2s var(--ease);
-}
-
-.segmented button:hover { color: var(--ink); }
-
-.segmented button[aria-pressed="true"] {
-  background: var(--card-raised);
-  color: var(--ink);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
-}
-
-.segmented--icons button { padding: 7px 11px; }
-
-.sort-menu { position: relative; }
-
-.sort-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px 9px 16px;
-  border: 1px solid var(--card-border);
-  border-radius: 980px;
-  background: var(--card);
-  color: var(--ink);
-  font: inherit;
-  font-size: 14px;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color .2s var(--ease);
-}
-
-.sort-button:hover,
-.sort-button[aria-expanded="true"] { border-color: var(--card-border-hover); }
-
-.sort-button .icon {
-  color: var(--muted);
-  transition: transform .2s var(--ease);
-}
-
-.sort-button[aria-expanded="true"] .icon { transform: rotate(180deg); }
-
-.sort-options {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  z-index: 20;
-  min-width: 210px;
-  margin: 0;
-  padding: 6px;
-  list-style: none;
-  border: 1px solid var(--card-border-hover);
-  border-radius: var(--radius-sm);
-  background: var(--card);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .28);
-  animation: menu-in .18s var(--ease) both;
-}
-
-.sort-options li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 9px 12px;
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-  font-size: 14px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.sort-options li.is-active {
-  background: var(--card-raised);
-  color: var(--ink);
-}
-
-.sort-options li[aria-selected="true"] { color: var(--ink); font-weight: 500; }
-
-.store-empty {
-  margin: 0;
-  padding: 40px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 15px;
-}
-
-/* List view: one row per product, price and button on the right */
-
-.product-grid.is-list {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-}
-
-.is-list .product-card {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto;
-  grid-template-areas: "icon title foot" "icon text foot" "icon more foot";
-  column-gap: 20px;
-  row-gap: 4px;
-  align-items: center;
-  padding: 20px 24px;
-  border-radius: var(--radius);
-}
-
-.is-list .product-head { display: contents; }
-.is-list .tile-icon { grid-area: icon; align-self: start; }
-.is-list .product-kind { display: none; }
-.is-list .product-card h2 { grid-area: title; margin: 0; }
-.is-list .product-card p { grid-area: text; max-width: 600px; }
-.is-list .product-more { grid-area: more; margin-top: 4px; }
-.is-list .product-foot { grid-area: foot; margin: 0; padding: 0; }
-
-/* Product page: cover on the left, buying details on the right (they stay in view while scrolling) */
-
-.product-page { padding: 40px 0 120px; }
-
-.product-page .back-link { margin-bottom: 28px; }
-
-.product-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: start;
-}
-
-.product-stage {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-lg);
-  background: var(--stage-bg);
-  box-shadow: var(--card-shine);
-  /* The cover inside is sized in cqi, so it scales with this box */
-  container-type: inline-size;
-}
-
-/* A product's cover: always dark, like a printed book, in both themes */
-.cover {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 60%;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  padding: 5cqi;
-  border-radius: var(--radius-sm);
-  background: var(--cover-bg);
-  color: #f5f5f5;
-  box-shadow: var(--cover-shadow);
-  transition: transform .6s var(--ease);
-}
-
-.product-stage:hover .cover,
-a.product-tile:hover .cover { transform: translateY(-4px) rotate(-.6deg); }
-
-.cover-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: rgba(255, 255, 255, .6);
-  font-size: max(9px, 2.4cqi);
-}
-
-.cover-title {
-  position: relative;
-  z-index: 1;
-  margin-top: 2.6cqi;
-  font-size: max(12px, 5.4cqi);
-  font-weight: 600;
-  letter-spacing: -.006em;
-  line-height: 1.1;
-}
-
-.cover-mark {
-  position: absolute;
-  right: -18%;
-  bottom: 8%;
-  color: #ffffff;
-  opacity: .07;
-}
-
-.cover-mark .icon { width: 44cqi; height: 44cqi; stroke-width: 1; }
-
-.cover-foot {
-  position: relative;
-  margin-top: auto;
-  color: rgba(255, 255, 255, .75);
-  font-size: max(7px, 2cqi);
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
-/* Catalogue tiles: the cover in a square, then just the name and price */
-
-.tile-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 20px;
-}
-
-.product-tile {
-  display: flex;
-  flex-direction: column;
-  color: inherit;
-  text-decoration: none;
-}
-
-.tile-stage {
-  position: relative;
-  border-radius: var(--radius);
-}
-
-.tile-stage .cover { width: 54%; }
-
-.tile-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 3px 9px;
-  border: 1px solid var(--card-border-hover);
-  border-radius: 980px;
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.tile-name {
-  margin-top: 12px;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.3;
-}
-
-.tile-price {
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.tile-summary {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-a.product-tile:hover .tile-name { text-decoration: underline; text-underline-offset: 3px; }
-
-.product-info {
-  position: sticky;
-  top: calc(var(--nav-h) + 32px);
-}
-
-.product-info .eyebrow { margin-bottom: 8px; }
-
-.product-info h1 {
-  margin-bottom: 10px;
-  font-size: clamp(30px, 3.2vw, 40px);
-}
-
-.info-price {
-  margin: 0 0 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 19px;
-}
-
-.product-buy {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-}
-
-.button-block { width: 100%; }
-
-.info-lede {
-  margin: 28px 0 0;
-  color: var(--body-text);
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.product-info h2 {
-  margin: 28px 0 10px;
-  font-size: 17px;
-  letter-spacing: -.005em;
-}
-
-.info-list {
-  margin: 0 0 24px;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.info-list li + li { margin-top: 6px; }
-
-.product-section { margin-top: 96px; }
-
-.product-section > h2 { margin-bottom: 28px; }
-
-.product-section .detail-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 0;
-}
-
-/* Same width as the chapter rows above it */
-.product-section .fine-print { max-width: none; }
 
 /* Mailing list: an open section under a hairline, with the email field and button in one pill */
 
@@ -2132,16 +1696,7 @@ a.product-tile:hover .tile-name { text-decoration: underline; text-underline-off
   main { animation: page-in .9s cubic-bezier(.28, .11, .32, 1) both; }
 
   @supports (animation-timeline: view()) {
-    .hub-section,
-    .page-section,
-    .detail-card,
-    .page-list-item,
-    .stat-row > div,
-    .article-figure,
-    .cta-panel,
-    .blog-feature,
-    .product-card,
-    .product-tile {
+    .hub-section, .page-section, .detail-card, .page-list-item, .stat-row > div, .article-figure, .cta-panel, .blog-feature {
       animation: rise-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
@@ -2157,13 +1712,6 @@ a.product-tile:hover .tile-name { text-decoration: underline; text-underline-off
 /* Smaller screens */
 
 @media (max-width: 833px) {
-  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-hero { grid-template-columns: 1fr; gap: 36px; }
-  .product-hero .product-stage { aspect-ratio: 4 / 3; }
-  .product-hero .cover { width: 38%; }
-  .product-info { position: static; }
-  .product-section .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-header-inner { gap: 4px; }
   .menu-toggle { display: inline-grid; place-items: center; margin-left: auto; }
   .main-nav {
@@ -2306,45 +1854,7 @@ a.product-tile:hover .tile-name { text-decoration: underline; text-underline-off
   .blog-feature-summary { margin-top: 10px; font-size: 15px; }
   .blog-feature-foot { margin-top: 18px; }
   .blog-feature + .page-section { margin-top: 72px; }
-  .product-grid { grid-template-columns: 1fr; gap: 10px; }
-  .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
-  .tile-badge { top: 8px; right: 8px; padding: 2px 7px; font-size: 10px; }
-  /* Drop the cover a little so the badge sits in clear space above it, not on its corner */
-  .tile-stage:has(.tile-badge) { padding-top: 24px; }
-  /* Small tiles: let the title scale with the tile so long names fit inside the cover */
-  .tile-stage .cover { width: 56%; }
-  .tile-stage .cover-title { font-size: max(10px, 7cqi); }
-  .tile-name { font-size: 14px; }
-  .tile-price { font-size: 13px; }
-  .product-page { padding-top: 24px; }
-  .product-hero .cover { width: 52%; }
-  .product-section { margin-top: 72px; }
-  .product-section .detail-grid { grid-template-columns: 1fr; }
-  .store-toolbar { margin-bottom: 18px; }
-  .store-toolbar > .segmented:not(.segmented--icons) {
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-    flex-wrap: nowrap;
-  }
-  .store-toolbar > .segmented:not(.segmented--icons)::-webkit-scrollbar { display: none; }
-  .store-toolbar-end { width: 100%; justify-content: space-between; }
-  .segmented button { padding: 7px 12px; font-size: 13px; }
-  .sort-button { padding: 8px 12px 8px 14px; font-size: 13px; }
-  .is-list .product-card {
-    grid-template-columns: 44px minmax(0, 1fr);
-    grid-template-areas: "icon title" "text text" "more more" "foot foot";
-    column-gap: 14px;
-    padding: 16px;
-  }
-  .is-list .tile-icon { align-self: center; width: 44px; height: 44px; }
-  .is-list .product-card p { margin-top: 6px; }
-  .is-list .product-foot { margin-top: 12px; }
-  .product-card { padding: 20px; border-radius: var(--radius); }
-  .product-head { margin-bottom: 20px; }
-  .product-card h2 { font-size: 19px; }
-  .product-foot { padding-top: 22px; }
-  .product-price { font-size: 21px; }
+
   .subscribe { grid-template-columns: minmax(0, 1fr); margin-top: 88px; padding-top: 36px; }
   .subscribe h2 { font-size: 20px; }
   .article { padding-top: 32px; }
@@ -2363,9 +1873,7 @@ a.product-tile:hover .tile-name { text-decoration: underline; text-underline-off
   .article-figure img,
   .article-figure video { border-radius: var(--radius); }
   .site-footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding: 20px 0; }
-  .footer-links { width: 100%; flex-wrap: wrap; gap: 0 18px; }
-  /* Taller hit areas for thumbs; the header already carries the theme toggle */
-  .footer-links a { padding: 10px 0; font-size: 13px; }
+  .footer-links { margin: 0 0 0 -12px; }
 }
 
 /* ==========================================================================
@@ -2427,13 +1935,11 @@ body { font-size: 14px; }
 
 h1,
 .article-header h1 { font-size: 30px; }
-.product-info h1 { font-size: 28px; }
+
 h2 { font-size: 20px; }
 
 /* Line spacing tuned for the smaller sizes (the originals were set for 40px+ type) */
-h1,
-.article-header h1,
-.product-info h1 { line-height: 1.2; }
+h1, .article-header h1 { line-height: 1.2; }
 h2 { line-height: 1.3; }
 
 .wordmark { font-size: 15px; }
@@ -2513,41 +2019,20 @@ h2 { line-height: 1.3; }
 .blog-feature-title { font-size: 20px; }
 .blog-feature-summary { font-size: 14px; }
 
-/* Store */
-.product-kind { font-size: 12px; }
-.product-card h2 { font-size: 16px; }
-.product-card p,
-.product-card .product-more,
-.store-empty { font-size: 14px; }
 .fine-print { font-size: 13px; }
-.product-foot .button-link { font-size: 13px; }
-.product-price,
-.info-price { font-size: 18px; }
-.segmented button,
-.sort-button,
-.sort-options li { font-size: 13px; }
-.tile-name { font-size: 14px; }
-.tile-price { font-size: 13px; }
-.info-lede { font-size: 15px; }
-.product-info h2 { font-size: 16px; }
-.info-list { font-size: 14px; }
 
 /* Signup and footer */
 .subscribe h2 { font-size: 18px; }
 .subscribe p { font-size: 14px; }
 .subscribe-field input,
 .subscribe-field .button-link { font-size: 14px; }
-.site-footer,
-.footer-links a { font-size: 12px; }
+.site-footer { font-size: 12px; }
 
 @media (max-width: 734px) {
   body { font-size: 14px; }
-  h1,
-  .article-header h1,
-  .product-info h1 { font-size: 26px; }
+  h1, .article-header h1 { font-size: 26px; }
   .hub-intro h1 { font-size: 22px; }
   .main-nav a { font-size: 20px; }
-  .footer-links a { font-size: 13px; }
   /* iPhones zoom the page when a field under 16px is focused */
   .subscribe-field input,
   .contact-form input,
@@ -2767,40 +2252,6 @@ a.page-list-item:hover,
   }
 }
 
-/* Guide chapters as hairline rows: title left, summary right; stacked on phones */
-.chapter-list { border-top: 1px solid var(--rule); }
-
-.chapter-row {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 6px 32px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.chapter-row h3 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.45;
-}
-
-.chapter-row p {
-  max-width: 620px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-/* Unreleased guides have no price line, so the title needs the space the price used to give */
-.product-info h1 + .product-buy { margin-top: 24px; }
-
-@media (max-width: 734px) {
-  .chapter-row { grid-template-columns: minmax(0, 1fr); padding: 16px 0; }
-}
-
 /* Links page: a single column for the Instagram bio link, same rows and colours as the rest of the site */
 .links-page { width: min(100%, 560px); margin: 0 auto; padding: 72px 0 96px; }
 .links-head { display: grid; justify-items: center; text-align: center; }
@@ -2887,10 +2338,8 @@ body { font-size: 15px; }
 h1,
 .page-intro h1 { font-size: 32px; letter-spacing: -.024em; line-height: 1.18; }
 .article-header h1 { font-size: 30px; letter-spacing: -.024em; line-height: 1.15; }
-.product-info h1 { font-size: 28px; letter-spacing: -.02em; }
-.page-intro p:not(.eyebrow),
-.article-lede,
-.info-lede { font-size: 16px; line-height: 1.6; }
+
+.page-intro p:not(.eyebrow), .article-lede { font-size: 16px; line-height: 1.6; }
 
 /* Section headings: title, then its caption underneath instead of floating far right */
 h2,
@@ -2935,16 +2384,13 @@ h2,
 .tag-list--small li { font-size: 12px; }
 .stat-row dd strong { font-size: 24px; }
 .tldr { font-size: 15px; }
-.tile-name { font-size: 15px; }
-.tile-summary { font-size: 14px; }
 
 /* Buttons, signup and footer */
 .button-link,
 .section-link { font-size: 15px; }
 .subscribe h2 { font-size: 19px; }
 .subscribe p { font-size: 15px; }
-.site-footer,
-.footer-links a { font-size: 13px; }
+.site-footer { font-size: 13px; }
 
 @media (max-width: 734px) {
   .hub-intro .hub-headline { font-size: 26px; line-height: 1.2; }
@@ -2952,12 +2398,10 @@ h2,
   h1,
   .page-intro h1 { font-size: 27px; }
   .article-header h1 { font-size: 25px; }
-  .product-info h1 { font-size: 26px; }
+
   h2,
   .hub-label { font-size: 19px; }
-  .page-intro p:not(.eyebrow),
-  .article-lede,
-  .info-lede { font-size: 16px; }
+  .page-intro p:not(.eyebrow), .article-lede { font-size: 16px; }
 }
 
 /* Blog rows match the other lists */
@@ -2971,27 +2415,14 @@ h2,
 
 /* Lighter weights: the larger sizes read heavy at 500–600, so display type drops
    to 400 and headings and titles to 450 (Inter is a variable font). */
-.hub-intro .hub-headline,
-h1,
-.page-intro h1,
-.article-header h1,
-.product-info h1 { font-weight: 400; letter-spacing: -.018em; }
+.hub-intro .hub-headline, h1, .page-intro h1, .article-header h1 { font-weight: 400; letter-spacing: -.018em; }
 h2,
 .hub-label,
 .article-body h2,
 .prose h3,
 .article-body h3,
 .subscribe h2 { font-weight: 450; letter-spacing: -.01em; }
-.hub-title,
-.hub-tile .hub-title,
-.hub-post .hub-title,
-.blog-card-title,
-.page-list-item h3,
-.projects-list .page-list-item h3,
-.interest-title,
-.pub-title,
-.detail-card h3,
-.tile-name { font-weight: 450; letter-spacing: -.005em; }
+.hub-title, .hub-tile .hub-title, .hub-post .hub-title, .blog-card-title, .page-list-item h3, .projects-list .page-list-item h3, .interest-title, .pub-title, .detail-card h3 { font-weight: 450; letter-spacing: -.005em; }
 .stat-row dd strong { font-weight: 500; }
 .tldr strong,
 .prose strong,
@@ -3001,11 +2432,11 @@ h2,
 .hub-intro .hub-headline { font-size: 26px; line-height: 1.25; }
 h1, .page-intro h1 { font-size: 26px; line-height: 1.25; }
 .article-header h1 { font-size: 25px; }
-.product-info h1 { font-size: 24px; }
+
 h2, .hub-label, .article-body h2 { font-size: 18px; }
 .hub-section-heading p { font-size: 13.5px; }
 .hub-intro p, .page-intro p, .prose p, .prose li, .article-body p, .article-body li, .section-lede { font-size: 15px; line-height: 1.65; }
-.hub-title, .blog-card-title, .page-list-item h3, .interest-title, .pub-title, .tile-name { font-size: 15px; }
+.hub-title, .blog-card-title, .page-list-item h3, .interest-title, .pub-title { font-size: 15px; }
 .stat-row dd strong { font-size: 21px; }
 .button-link { font-size: 14px; }
 .hub-photo { width: 88px; height: 88px; margin-bottom: 24px; }
@@ -3066,41 +2497,41 @@ h2, .hub-label, .article-body h2 { font-size: 18px; }
    13 meta, captions and tags · 12 small labels and badges.
    The drawn store covers and stat numbers are illustrations and keep their own sizes.
    ========================================================================== */
-main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .product-info h1, .links-page h1 { font-size: 26px; }
-main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-section h2 { font-size: 18px; }
+main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .links-page h1 { font-size: 26px; }
+main h2, .hub-label, .article-body h2, .subscribe h2 { font-size: 18px; }
 .prose h3, .article-body h3 { font-size: 16px; }
-.page-intro p, .article-lede, p.article-lede, .info-lede { font-size: 16px; }
+.page-intro p, .article-lede, p.article-lede { font-size: 16px; }
 .section-lede, .prose p, .prose li, .article-body p, .article-body li, .hub-intro p, .status-list span, .tldr { font-size: 15px; }
-.hub-title, .page-list-item h3, .projects-list .page-list-item h3, .blog-card-title, .interest-title, .pub-title, .tile-name, .links-title, .info-section h3 { font-size: 15px; }
-.hub-section-heading p, .hub-line, .blog-card-summary, .tile-summary, .interest-line, .pub-authors, .pub-venue, .detail-card p, .contact-alt, .fact-list dd { font-size: 14px; }
+.hub-title, .page-list-item h3, .projects-list .page-list-item h3, .blog-card-title, .interest-title, .pub-title, .links-title { font-size: 15px; }
+.hub-section-heading p, .hub-line, .blog-card-summary, .interest-line, .pub-authors, .pub-venue, .detail-card p, .contact-alt, .fact-list dd { font-size: 14px; }
 .button-link, button.button-link, a.button-link, span.button-link { font-size: 14px; font-weight: 500; }
 .eyebrow, p.eyebrow, .pub-meta, .back-link, time, .page-list-label, figcaption, .fine-print, .links-line, .links-label, .tag-list li, .pub-links, .fact-list dt, .stat-row dt, .stat-row dd { font-size: 13px; }
 .stat-row dd strong { font-size: 21px; }
-.tag-list--small li, .pub-subhead, .interest-index, .interest-media .interest-index, .hub-tile-kicker, .hub-tile time, .status, .tile-badge, .github-calendar-label { font-size: 12px; }
+.tag-list--small li, .pub-subhead, .interest-index, .interest-media .interest-index, .hub-tile-kicker, .hub-tile time, .status, .github-calendar-label { font-size: 12px; }
 .interest-line { line-height: 1.5; }
 .hub-tile .hub-tile-kicker { font-size: 12px; }
 .article-body .status-list li, main .section-lede, .page-section .section-lede { font-size: 15px; }
 @media (max-width: 640px) {
-  main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .product-info h1, .links-page h1 { font-size: 22px; }
-  main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-section h2 { font-size: 17px; }
+  main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .links-page h1 { font-size: 22px; }
+  main h2, .hub-label, .article-body h2, .subscribe h2 { font-size: 17px; }
 }
 
 /* Scale one step smaller (Dec 2026): 24 · 17 · 15 · 14 · 13 · 12 · 11 */
 body { font-size: 14px; }
-main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .product-info h1, .links-page h1 { font-size: 24px; }
-main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-section h2 { font-size: 17px; }
+main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .links-page h1 { font-size: 24px; }
+main h2, .hub-label, .article-body h2, .subscribe h2 { font-size: 17px; }
 .prose h3, .article-body h3 { font-size: 15px; }
-.page-intro p, .article-lede, p.article-lede, .info-lede { font-size: 15px; }
+.page-intro p, .article-lede, p.article-lede { font-size: 15px; }
 .section-lede, main .section-lede, .page-section .section-lede, .prose p, .prose li, .article-body p, .article-body li, .article-body .status-list li, .hub-intro p, .status-list span, .tldr { font-size: 14px; }
-.hub-title, .page-list-item h3, .projects-list .page-list-item h3, .blog-card-title, .interest-title, .pub-title, .tile-name, .links-title, .info-section h3, .section-link, a.section-link { font-size: 14px; }
-.hub-section-heading p, .hub-line, .blog-card-summary, .tile-summary, .interest-line, .pub-authors, .pub-venue, .detail-card p, .contact-alt, .fact-list dd { font-size: 13px; }
+.hub-title, .page-list-item h3, .projects-list .page-list-item h3, .blog-card-title, .interest-title, .pub-title, .links-title, .section-link, a.section-link { font-size: 14px; }
+.hub-section-heading p, .hub-line, .blog-card-summary, .interest-line, .pub-authors, .pub-venue, .detail-card p, .contact-alt, .fact-list dd { font-size: 13px; }
 .button-link, button.button-link, a.button-link, span.button-link { font-size: 13px; }
 .eyebrow, p.eyebrow, .pub-meta, .back-link, time, .page-list-label, figcaption, .fine-print, .links-line, .links-label, .tag-list li, .pub-links, .fact-list dt, .stat-row dt, .stat-row dd { font-size: 12px; }
 .stat-row dd strong { font-size: 20px; }
-.tag-list--small li, .pub-subhead, .interest-index, .interest-media .interest-index, .hub-tile-kicker, .hub-tile .hub-tile-kicker, .hub-tile time, .status, .tile-badge, .github-calendar-label { font-size: 11px; }
+.tag-list--small li, .pub-subhead, .interest-index, .interest-media .interest-index, .hub-tile-kicker, .hub-tile .hub-tile-kicker, .hub-tile time, .status, .github-calendar-label { font-size: 11px; }
 @media (max-width: 640px) {
-  main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .product-info h1, .links-page h1 { font-size: 21px; }
-  main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-section h2 { font-size: 16px; }
+  main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .links-page h1 { font-size: 21px; }
+  main h2, .hub-label, .article-body h2, .subscribe h2 { font-size: 16px; }
 }
 .resume-panel h2 { font-size: 17px; }
 .inner-page .page-intro p, .inner-page .page-intro > p, .article-header .article-lede { font-size: 15px; }
@@ -3111,13 +2542,8 @@ main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-se
   /* GitHub calendar: readable cells that scroll sideways, opening on the most recent months */
   .github-calendar-scroll { overflow-x: auto; direction: rtl; -webkit-overflow-scrolling: touch; scrollbar-width: thin; margin: 0 -16px; padding: 0 16px 6px; }
   .github-calendar-scroll .github-calendar-svg { direction: ltr; width: 680px; max-width: none; }
-  /* Footer links: full-height tap targets */
-  .footer-links { gap: 0 4px; }
-  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 8px; justify-content: center; }
-  .footer-links a:first-child { padding-left: 0; justify-content: flex-start; }
   /* Standalone links ("All posts ›", "‹ All posts", "More about me ›"): at least 44px tall */
   .section-link, a.section-link, .back-link, .wordmark { display: inline-flex; align-items: center; min-height: 44px; }
-  .tile-badge { font-size: 11px; }
 }
 .links-social { gap: 4px 10px; }
 .links-social a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 6px; }
@@ -3126,11 +2552,7 @@ main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-se
 }
 @media (max-width: 640px) {
   .section-link, a.section-link, .back-link { gap: .3em; }
-  .footer-links { gap: 0 18px; }
-  .footer-links a, .footer-links a:first-child { padding: 0; justify-content: flex-start; min-width: 44px; }
 }
 @media (max-width: 640px) {
-  .footer-links { gap: 0 2px; margin-left: -8px; }
-  .footer-links a, .footer-links a:first-child { min-width: 0; padding: 0 8px; }
   .github-calendar-scroll { margin: 0; padding: 0 0 6px; }
 }
