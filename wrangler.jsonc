@@ -16,5 +16,11 @@
     // Page cache (namespace "felixoyeleke-cache")
     { "binding": "NEXT_INC_CACHE_KV", "id": "f13159b17833488abd3aee65bfe1b24c" }
   ],
+  "routes": [
+    // Custom domains: Cloudflare creates the DNS records and certificates for these
+    { "pattern": "www.felixoyeleke.com", "custom_domain": true },
+    { "pattern": "felixoyeleke.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "observability": { "enabled": true }
 }
