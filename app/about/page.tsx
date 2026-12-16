@@ -108,11 +108,11 @@ export default function AboutPage() {
             I&apos;m a licensed REALTOR® with eXp Realty in Newfoundland and Labrador, and I founded{" "}
             <Link href="/projects/st-johns-properties">St. John&apos;s Properties</Link>, a real estate business built on
             its own property data platform. I also run <Link href="/projects/altair-studio">Altair Studio</Link> for
-            real estate photography and video, a{" "}
+            real estate photography and video, and a{" "}
             <a href={site.youtube} target="_blank" rel="noreferrer">
               YouTube channel
-            </a>{" "}
-            and a small <Link href="/store">store</Link> of practical guides.
+            </a>
+            .
           </p>
 
           <h3>Now</h3>

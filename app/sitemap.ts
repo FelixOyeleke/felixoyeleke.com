@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { noteWritings, posts, products, projects, site } from "@/lib/content";
+import { noteWritings, posts, projects, site } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
@@ -9,10 +9,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/notes",
     "/research",
-    "/store",
     "/links",
   ];
-  const detail = [...projects, ...posts, ...products].flatMap((item) =>
+  const detail = [...projects, ...posts].flatMap((item) =>
     item.href?.startsWith("/") ? [item.href] : [],
   );
   const notes = noteWritings.map((note) => `/notes/${note.slug}`);

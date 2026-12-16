@@ -7,7 +7,7 @@ import { brandLogos, site, type BrandLogo } from "@/lib/content";
 export const metadata = pageMetadata({
   path: "/links",
   title: "Links",
-  description: "Everything Felix Oyeleke runs and writes in one place: St. John’s Properties, guides for moving to Canada, the blog, projects and social profiles.",
+  description: "Everything Felix Oyeleke runs and writes in one place: St. John’s Properties, the blog, projects and social profiles.",
 });
 
 type LinkRow = { title: string; line: string; href: string; external?: boolean; icon?: IconName; logo?: BrandLogo };
@@ -40,14 +40,8 @@ const groups: { title: string; rows: LinkRow[] }[] = [
     ],
   },
   {
-    title: "Guides and writing",
+    title: "Writing",
     rows: [
-      {
-        title: "Guides",
-        line: "Studying in Canada, permanent residence and buying your first home.",
-        href: "/store",
-        icon: "passport",
-      },
       {
         title: "Blog",
         line: "Notes from the work behind the work.",

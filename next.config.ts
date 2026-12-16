@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
       },
       // Static-HTML URLs from the previous builds of the site
       permanent("/index.html", "/"),
-      ...["about", "projects", "blog", "store"].map((page) => permanent(`/${page}.html`, `/${page}`)),
+      ...["about", "projects", "blog"].map((page) => permanent(`/${page}.html`, `/${page}`)),
+      // The store was removed (Dec 2026); its pages go to the home page
+      permanent("/store.html", "/"),
+      permanent("/store", "/"),
+      permanent("/store/:slug*", "/"),
       // Contact lives in the About page
       permanent("/contact", "/about#contact"),
       permanent("/contact.html", "/about#contact"),

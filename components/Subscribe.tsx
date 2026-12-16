@@ -1,6 +1,6 @@
 import { SubscribeForm } from "./SubscribeForm";
 
-/** Mailing-list signup section that closes the Blog and Store pages and product pages. */
+/** Mailing-list signup section that closes the home and Blog pages. */
 export function Subscribe({ id, title, text }: { id?: string; title: string; text: string }) {
   return (
     <section className="subscribe" id={id} aria-labelledby="subscribe-title">
