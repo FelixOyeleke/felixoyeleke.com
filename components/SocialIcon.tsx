@@ -13,11 +13,28 @@ const brandPaths = {
 
 export type SocialName = keyof typeof brandPaths | "email";
 
+/**
+ * Optical size per mark. The logos fill their 24px box very differently (LinkedIn is a solid square,
+ * X and the envelope are thin lines, YouTube is wide and short), so each is scaled to look the same size.
+ */
+const scale: Record<SocialName, number> = {
+  linkedin: 0.8,
+  instagram: 0.88,
+  x: 0.84,
+  threads: 0.9,
+  github: 0.92,
+  youtube: 0.96,
+  email: 1.06,
+};
+
+const fit = (name: SocialName) => `translate(12 12) scale(${scale[name]}) translate(-12 -12)`;
+
 export function SocialIcon({ name, size = 16 }: { name: SocialName; size?: number }) {
   if (name === "email") {
     return (
       <svg className="social-icon" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
         <path
+          transform={fit("email")}
           d="M3.75 5.25h16.5a1.5 1.5 0 0 1 1.5 1.5v10.5a1.5 1.5 0 0 1-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5V6.75a1.5 1.5 0 0 1 1.5-1.5Zm-1.2 1.4L12 13.4l9.45-6.75"
           fill="none"
           stroke="currentColor"
@@ -29,7 +46,7 @@ export function SocialIcon({ name, size = 16 }: { name: SocialName; size?: numbe
   }
   return (
     <svg className="social-icon" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
-      <path d={brandPaths[name]} fill="currentColor" />
+      <path d={brandPaths[name]} transform={fit(name)} fill="currentColor" />
     </svg>
   );
 }
