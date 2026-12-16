@@ -5,6 +5,13 @@ const permanent = (source: string, destination: string) => ({ source, destinatio
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // The bare domain redirects to www (on Vercel this was a domain setting; on Cloudflare the app does it)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "felixoyeleke.com" }],
+        destination: "https://www.felixoyeleke.com/:path*",
+        permanent: true,
+      },
       // Static-HTML URLs from the previous builds of the site
       permanent("/index.html", "/"),
       ...["about", "projects", "blog", "store"].map((page) => permanent(`/${page}.html`, `/${page}`)),
