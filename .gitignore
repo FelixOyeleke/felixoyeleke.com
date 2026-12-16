@@ -10,3 +10,8 @@ Desktop.ini
 Thumbs.db
 next-env.d.ts
 node_modules/
+
+# Cloudflare (OpenNext / Wrangler)
+.open-next/
+.wrangler/
+.dev.vars*

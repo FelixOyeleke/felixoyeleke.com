@@ -3056,3 +3056,50 @@ h2, .hub-label, .article-body h2 { font-size: 18px; }
 .interest-media { position: relative; display: block; margin-bottom: 8px; }
 .interest-media .interest-image { margin-bottom: 0; }
 .interest-media .interest-index { position: absolute; top: 8px; left: 8px; padding: 2px 6px; background: rgba(10,10,10,.72); color: #fff; font-size: 11px; line-height: 1.4; letter-spacing: .06em; }
+
+/* ==========================================================================
+   Unified type scale (Dec 2026). Every text style uses one of seven sizes:
+   26 page titles · 18 section headings · 16 lead paragraphs and h3 ·
+   15 body and item titles · 14 summaries, buttons and secondary text ·
+   13 meta, captions and tags · 12 small labels and badges.
+   The drawn store covers and stat numbers are illustrations and keep their own sizes.
+   ========================================================================== */
+main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .product-info h1, .links-page h1 { font-size: 26px; }
+main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-section h2 { font-size: 18px; }
+.prose h3, .article-body h3 { font-size: 16px; }
+.page-intro p, .article-lede, p.article-lede, .info-lede { font-size: 16px; }
+.section-lede, .prose p, .prose li, .article-body p, .article-body li, .hub-intro p, .status-list span, .tldr { font-size: 15px; }
+.hub-title, .page-list-item h3, .projects-list .page-list-item h3, .blog-card-title, .interest-title, .pub-title, .tile-name, .links-title, .info-section h3 { font-size: 15px; }
+.hub-section-heading p, .hub-line, .blog-card-summary, .tile-summary, .interest-line, .pub-authors, .pub-venue, .detail-card p, .contact-alt, .fact-list dd { font-size: 14px; }
+.button-link, button.button-link, a.button-link, span.button-link { font-size: 14px; font-weight: 500; }
+.eyebrow, p.eyebrow, .pub-meta, .back-link, time, .page-list-label, figcaption, .fine-print, .links-line, .links-label, .tag-list li, .pub-links, .fact-list dt, .stat-row dt, .stat-row dd { font-size: 13px; }
+.stat-row dd strong { font-size: 21px; }
+.tag-list--small li, .pub-subhead, .interest-index, .interest-media .interest-index, .hub-tile-kicker, .hub-tile time, .status, .tile-badge, .github-calendar-label { font-size: 12px; }
+.interest-line { line-height: 1.5; }
+.hub-tile .hub-tile-kicker { font-size: 12px; }
+.article-body .status-list li, main .section-lede, .page-section .section-lede { font-size: 15px; }
+@media (max-width: 640px) {
+  main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .product-info h1, .links-page h1 { font-size: 22px; }
+  main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-section h2 { font-size: 17px; }
+}
+
+/* Scale one step smaller (Dec 2026): 24 · 17 · 15 · 14 · 13 · 12 · 11 */
+body { font-size: 14px; }
+main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .product-info h1, .links-page h1 { font-size: 24px; }
+main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-section h2 { font-size: 17px; }
+.prose h3, .article-body h3 { font-size: 15px; }
+.page-intro p, .article-lede, p.article-lede, .info-lede { font-size: 15px; }
+.section-lede, main .section-lede, .page-section .section-lede, .prose p, .prose li, .article-body p, .article-body li, .article-body .status-list li, .hub-intro p, .status-list span, .tldr { font-size: 14px; }
+.hub-title, .page-list-item h3, .projects-list .page-list-item h3, .blog-card-title, .interest-title, .pub-title, .tile-name, .links-title, .info-section h3, .section-link, a.section-link { font-size: 14px; }
+.hub-section-heading p, .hub-line, .blog-card-summary, .tile-summary, .interest-line, .pub-authors, .pub-venue, .detail-card p, .contact-alt, .fact-list dd { font-size: 13px; }
+.button-link, button.button-link, a.button-link, span.button-link { font-size: 13px; }
+.eyebrow, p.eyebrow, .pub-meta, .back-link, time, .page-list-label, figcaption, .fine-print, .links-line, .links-label, .tag-list li, .pub-links, .fact-list dt, .stat-row dt, .stat-row dd { font-size: 12px; }
+.stat-row dd strong { font-size: 20px; }
+.tag-list--small li, .pub-subhead, .interest-index, .interest-media .interest-index, .hub-tile-kicker, .hub-tile .hub-tile-kicker, .hub-tile time, .status, .tile-badge, .github-calendar-label { font-size: 11px; }
+@media (max-width: 640px) {
+  main h1, .hub-intro .hub-headline, .page-intro h1, .article-header h1, .product-info h1, .links-page h1 { font-size: 21px; }
+  main h2, .hub-label, .article-body h2, .subscribe h2, .product-info h2, .info-section h2 { font-size: 16px; }
+}
+.resume-panel h2 { font-size: 17px; }
+.inner-page .page-intro p, .inner-page .page-intro > p, .article-header .article-lede { font-size: 15px; }
+.hub-tile .hub-title, .hub-post .hub-title, main .hub-title { font-size: 14px; }

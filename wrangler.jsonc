@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "felixoyeleke",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference used by OpenNext to revalidate pages in the background
+    { "binding": "WORKER_SELF_REFERENCE", "service": "felixoyeleke" }
+  ],
+  "kv_namespaces": [
+    // Page cache (namespace "felixoyeleke-cache")
+    { "binding": "NEXT_INC_CACHE_KV", "id": "f13159b17833488abd3aee65bfe1b24c" }
+  ],
+  "observability": { "enabled": true }
+}
